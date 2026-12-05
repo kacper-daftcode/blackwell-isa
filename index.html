@@ -1,17 +1,143 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>blackwell-isa — Blackwell SASS ISA databases</title>
-<style>body{font:15px/1.7 Georgia,serif;max-width:760px;margin:60px auto;padding:0 24px;color:#1a1a1a}
-h1{font-size:1.3em} code{font-family:Menlo,Consolas,monospace;font-size:0.9em}
-li{margin:4px 0}</style></head><body>
-<h1>blackwell-isa</h1>
-<p>Machine-readable SASS ISA databases and generated references for NVIDIA Blackwell GPUs.</p>
-<ul>
-<li><a href="SM120_ISA_REFERENCE.html">SM120 ISA Reference</a> — consumer Blackwell (RTX 5090, GB202) — <code>sm120.json</code></li>
-<li><a href="SM103A_ISA_REFERENCE.html">SM103a ISA Reference</a> — datacenter Blackwell (B300 SXM6) — <code>sm103a.json</code></li>
-<li><a href="SM100A_ISA_REFERENCE.html">SM100a ISA Reference</a> — datacenter Blackwell (B200, GB100) — <code>sm100a.json</code></li>
-<li><a href="SM121A_ISA_REFERENCE.html">SM121a ISA Reference</a> — Grace-Blackwell (DGX Spark, GB10, unified memory) — <code>sm121a.json</code></li>
-</ul>
-<p>Tables and pages regenerated 2026-11-08 (all four; the tables in the compact one-row-per-line layout since this date); each page states the table revision and SHA-256 it was generated from. Changes: <a href="https://github.com/kacper-daftcode/blackwell-isa/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
-<p><a href="https://github.com/kacper-daftcode/blackwell-isa">github.com/kacper-daftcode/blackwell-isa</a></p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blackwell-isa — NVIDIA Blackwell SASS ISA Databases</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --card: #111c33;
+    --border: #1e293b;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 20px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { color: #cbd5e1; font-size: 16px; margin: 0 0 28px; max-width: 720px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .arch { font-size: 18px; font-weight: 800; color: #fff; }
+  .badge {
+    font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .sku { color: var(--cyan); font-size: 13px; font-weight: 600; margin: 4px 0 8px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #e2e8f0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .links a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  .foot { color: var(--muted); font-size: 13px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Open-Source Blackwell Hardware Research</div>
+  <h1>blackwell-isa</h1>
+  <p class="lead">
+    Machine-readable 128-bit SASS instruction set databases and searchable HTML references for NVIDIA Blackwell GPUs — <strong>164,759 encoding variants</strong> across four architectures (<strong>100.00% measured on SM120</strong>).
+  </p>
+
+  <div class="grid">
+    <a class="card" href="SM120_ISA_REFERENCE.html">
+      <div class="card-top">
+        <span class="arch">SM120 ISA Reference</span>
+        <span class="badge">100.00% measured</span>
+      </div>
+      <div class="sku">RTX 5090 / RTX PRO 6000 Blackwell (GB202)</div>
+      <p class="meta"><code>sm120.json</code> · 988 forms · 38,901 variants · 0 unmeasured · 1,811,600 / 1,811,600 strict round-trip</p>
+    </a>
+
+    <a class="card" href="SM103A_ISA_REFERENCE.html">
+      <div class="card-top">
+        <span class="arch">SM103a ISA Reference</span>
+        <span class="badge">99.16% measured</span>
+      </div>
+      <div class="sku">Blackwell Ultra Datacenter (B300 SXM6)</div>
+      <p class="meta"><code>sm103a.json</code> · 562 forms · 38,002 variants · full <code>tcgen05</code> TMEM MMA &amp; <code>LDTM</code>/<code>STTM</code></p>
+    </a>
+
+    <a class="card" href="SM100A_ISA_REFERENCE.html">
+      <div class="card-top">
+        <span class="arch">SM100a ISA Reference</span>
+        <span class="badge">99.16% measured</span>
+      </div>
+      <div class="sku">Blackwell Datacenter (B200 / GB100)</div>
+      <p class="meta"><code>sm100a.json</code> · 561 forms · 37,996 variants · 99.924% exact on 20.0M-instruction corpus</p>
+    </a>
+
+    <a class="card" href="SM121A_ISA_REFERENCE.html">
+      <div class="card-top">
+        <span class="arch">SM121a ISA Reference</span>
+        <span class="badge">98.38% measured</span>
+      </div>
+      <div class="sku">Grace-Blackwell Unified (DGX Spark / GB10)</div>
+      <p class="meta"><code>sm121a.json</code> · 1,626 forms · 49,860 variants · 91,927 / 91,927 decode parity</p>
+    </a>
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/kacper-daftcode/blackwell-isa">GitHub: blackwell-isa</a>
+    <a href="https://github.com/kacper-daftcode/cubit">Assembler: cubit (Rust)</a>
+    <a href="https://blackwellsmatter.com">Writeups: blackwellsmatter.com</a>
+    <a href="https://github.com/kacper-daftcode/blackwell-isa/blob/main/CHANGELOG.md">Changelog</a>
+  </div>
+  <p class="foot">
+    Canonical one-row-per-line JSON databases with per-level provenance and SHA-256 verification. MIT License.
+  </p>
+</div>
+</body>
+</html>
