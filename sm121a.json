@@ -6,7 +6,7 @@
  "instruction_width": 128,
  "provenance": {
   "legend": "Rows (instructions.<key>.mod_groups.<group>) may carry `_src`: a tag naming the measurement that produced or last repaired the row; `sources` below lists every tag in this table with its kind, date and, where it exists, the cubit tool and test that hold the evidence. `_note` on a row is the measurement in prose (bit positions, nvdisasm behaviour, what stays outside the row). Rows without `_src` are the 2026-06..08 harvest: fields learned from compiler output and validated by the round-trip census, not by per-field probes; their audit state is tracked in cubit's docs/KNOWN_ISSUES.md (tools/audit_table.py, tools/audit_dynamic.py). `history` keeps the fix-wave notes that used to be loose `_meta.bugNNN` keys, verbatim; `errata` keeps the former top-level `_errata_*` notes (sm121a). `_meta.key_aliases` maps retired key names to the key that carries the rows today (cubit resolves them for text and lookups, never prints them). Provenance is written once per level since 2026-11-08 (NEEDS 61): `instructions.<key>._src` is set when every row of the key carries the same tag (a row keeps its own `_src`; a row without one inherits the key's); the measurement note of a lattice family lives in `sources[<tag>].note` when every row of the tag shares it, on `instructions.<key>._note` when every row of the key shares it, and on the row only where the row's differs -- read a row's note as row `_note`, else key `_note`, else `sources[row's tag].note` (cubit `tools/tablefmt.py`: `row_src` / `row_note`). A field carries its own `_src` only when it was measured by another tag than its row. The file layout is tools/tablefmt.py's: compact JSON, one encoding row per line, indent=1 `_meta`.",
-  "rows_total": 49860,
+  "rows_total": 49862,
   "rows_without_src": 808,
   "sources": {
    "ERR-194 port fleet b4fill4 (f2i38-ldef); silicon-verify nvdisasm SM121a 25/25 iter143": {
@@ -594,6 +594,14 @@
     "oracle": "nvdisasm 13.1.80 (-b SM121)",
     "rows": 1,
     "note": "LDCU.256 URd1, URd2, c[bank][URa+s17], imm8 (0xdac, b91=1, SM120/SM121a only): guard@[15:12], URd1@[79:72], URd2@[23:16], URa@[31:24], cm17_off@[58:37], imm@[35:32] | imm_shr4@[83:80]; unmeasured bits fail closed."
+   },
+   "rows-bar-sync-defer-blocking-r-ii-2026-12-10": {
+    "rows": 2,
+    "kind": "nvdisasm 13.4 complete-word single-bit sweep & register-barrier-ID measurement for BAR.SYNC.DEFER_BLOCKING R[, imm] (0x51d)",
+    "date": "2026-12-10",
+    "oracle": "nvdisasm 13.4 (-b SM120; exhaustive single-bit sweep [0..104, 122..127] + 12 production GEMV 0x51d words; cloned to SM121A)",
+    "test": "tests/sm120_bar_sync_defer_blocking_r_ii.rs",
+    "note": "Adds BAR.SYNC.DEFER_BLOCKING_R_II (and_base 0x0000000000010000000000000000051d, variable_mask 0x0000000000000000003ffcff0000f000: guard[15:12], barrier-ID GPR[39:32], 12-bit thread count imm[53:42] with claim_forbid [53:42]==0) and its elided zero-count twin BAR.SYNC.DEFER_BLOCKING_R (variable_mask 0x0000000000000000000000ff0000f000, count[53:42]=0 baked). Modifier bits: 78, 80; illegal: [0..11, 77, 79, 91]; inert: [16..31, 40..41, 54..76, 81..90, 92..104, 122..127] (fail closed)."
    }
   },
   "history": {
@@ -76452,6 +76460,12 @@
 }},
 "LDCU_UR_UR_cAI_II": {"base_op":"LDCU","operand_sig":"UR_UR_cAI_II","ctrl_class":"ldc","_src":"rows-ldcu256-2026-12-04","mod_groups": {
 "256": {"and_base":"0x00000000080000000000000000000dac","variable_mask":"0x00000000000fff0007ffffeffffff000","fields":[{"bits":4,"extraction":"guard","shift":12,"token_idx":0},{"bits":8,"extraction":"ureg","shift":72,"token_idx":1},{"bits":8,"extraction":"ureg","shift":16,"token_idx":2},{"bits":8,"extraction":"sub_ur1","shift":24,"token_idx":3},{"bits":22,"extraction":"cm17_off","shift":37,"token_idx":3},{"bits":4,"extraction":"imm","shift":32,"token_idx":4},{"bits":4,"extraction":"imm_shr4","shift":80,"token_idx":4}],"_src":"rows-ldcu256-2026-12-04"}
+}},
+"BAR.SYNC.DEFER_BLOCKING_R_II": {"base_op":"BAR.SYNC.DEFER_BLOCKING","ctrl_class":"barrier","mercury":[],"operand_sig":"R_II","scheduling":{"confidence":"synthetic","def_latency":0,"is_variable_latency":true,"latency_source":"synthetic","opcode_id":null,"pipe_class":12,"pipe_name":"BARRIER","ptxas_raw":null,"read_latency":0,"stall_base":1,"throughput":1,"write_latency":0},"_src":"rows-bar-sync-defer-blocking-r-ii-2026-12-10","_note":"nvdisasm 13.4 (-b SM120) single-bit sweep of opcode 0x51d (bit 80 = DEFER_BLOCKING): guard[15:12], barrier-ID GPR[39:32], 12-bit thread count imm[53:42] (claim_forbid count==0: zero-count one-operand form owned by BAR.SYNC.DEFER_BLOCKING_R). Modifier bits: [78, 80]; illegal: [0..11, 77, 79, 91]; inert: [16..31, 40..41, 54..76, 81..90, 92..104, 122..127] (fail closed).","mod_groups": {
+"": {"and_base":"0x0000000000010000000000000000051d","count":null,"fields":[{"bits":4,"extraction":"guard","shift":12,"token_idx":0},{"bits":8,"extraction":"reg","shift":32,"token_idx":1},{"bits":12,"extraction":"imm","shift":42,"token_idx":2}],"variable_mask":"0x0000000000000000003ffcff0000f000","claim_forbid":[{"shift":42,"bits":12,"values":[0]}],"_src":"rows-bar-sync-defer-blocking-r-ii-2026-12-10"}
+}},
+"BAR.SYNC.DEFER_BLOCKING_R": {"base_op":"BAR.SYNC.DEFER_BLOCKING","ctrl_class":"barrier","mercury":[],"operand_sig":"R","scheduling":{"confidence":"synthetic","def_latency":0,"is_variable_latency":true,"latency_source":"synthetic","opcode_id":null,"pipe_class":12,"pipe_name":"BARRIER","ptxas_raw":null,"read_latency":0,"stall_base":1,"throughput":1,"write_latency":0},"_src":"rows-bar-sync-defer-blocking-r-ii-2026-12-10","_note":"Elided zero-count twin of BAR.SYNC.DEFER_BLOCKING_R_II (opcode 0x51d, bit 80 = DEFER_BLOCKING, count[53:42] = 0 baked): guard[15:12], barrier-ID GPR[39:32]; nvdisasm 13.4 prints `BAR.SYNC.DEFER_BLOCKING R0` without `, 0x0`.","mod_groups": {
+"": {"and_base":"0x0000000000010000000000000000051d","count":null,"fields":[{"bits":4,"extraction":"guard","shift":12,"token_idx":0},{"bits":8,"extraction":"reg","shift":32,"token_idx":1}],"variable_mask":"0x0000000000000000000000ff0000f000","_src":"rows-bar-sync-defer-blocking-r-ii-2026-12-10"}
 }}
 },
 "pipeline_config": {
