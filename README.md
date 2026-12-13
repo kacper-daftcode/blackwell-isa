@@ -8,15 +8,15 @@
 
 ## Overview
 
-There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **164,815 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
+There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,091 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
 
 | Target | Silicon | Database | HTML Reference | Instruction Forms | Encoding Variants | Measured Provenance (`_src`) |
 |---|---|---|---|---:|---:|---:|
-| **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,012 | **38,937** | **38,937 / 38,937 (100.00%)** |
-| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 562 | **38,022** | **37,701 / 38,022 (99.16%)** |
-| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 561 | **37,996** | **37,675 / 37,996 (99.16%)** |
-| **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,626 | **49,860** | **49,052 / 49,860 (98.38%)** |
-| **Total** | **4 Blackwell targets** | — | — | **3,761** | **164,815** | **163,365 / 164,815 (99.12%)** |
+| **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,017 | **38,967** | **38,967 / 38,967 (100.00%)** |
+| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,030 | **38,673** | **38,394 / 38,673 (99.28%)** |
+| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,029 | **38,525** | **38,208 / 38,525 (99.18%)** |
+| **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,655 | **49,926** | **49,119 / 49,926 (98.38%)** |
+| **Total** | **4 Blackwell targets** | — | — | **4,731** | **166,091** | **164,688 / 166,091 (99.16%)** |
 
 > *Granularity note:* `sm121a.json` retains finer per-row key granularity for several families, so raw form counts are not directly comparable to `sm120.json` / `sm103a.json`.
 
@@ -42,7 +42,7 @@ All four tables are consumed directly and gated continuously by [`cubit`](https:
 - **SM103a / SM100a:** **85,721 / 85,792** strict semantic round-trip on the 328-cubin B300/B200 corpus (all 328 cubins byte-identical under `--frozen → asm -T`); **99.924%** exact-minus-schedule replay over a 20,024,512-instruction `sm_100` corpus (1,134 cubins).
 - **SM121a (GB10):** **91,927 / 91,927** unique corpus words decoded (0 failures), **91,926 / 91,927** strict re-encode.
 
-> *Scope of evidence:* Encoding round-trip proves agreement with `nvdisasm`'s disassembly grammar, not full functional execution semantics or cycle timing. Silicon execution measurements are explicitly tagged in `_meta.provenance.sources` and summarized in [`docs/DUAL_FP16_SILICON_2026-11-11.md`](docs/DUAL_FP16_SILICON_2026-11-11.md), [`docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md`](docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md), and [`cubit/docs/KNOWN_ISSUES.md`](https://github.com/kacper-daftcode/cubit/blob/main/docs/KNOWN_ISSUES.md).
+> *Scope of evidence:* Encoding round-trip proves agreement with `nvdisasm`'s disassembly grammar, not full functional execution semantics or cycle timing. Silicon execution measurements are explicitly tagged in `_meta.provenance.sources` and summarized in [`docs/DUAL_FP16_SILICON_2026-11-11.md`](docs/DUAL_FP16_SILICON_2026-11-11.md), [`docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md`](docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md), [`docs/RD5_RD6_SILICON_LAWS_2026-12-13.md`](docs/RD5_RD6_SILICON_LAWS_2026-12-13.md), and [`cubit/docs/KNOWN_ISSUES.md`](https://github.com/kacper-daftcode/cubit/blob/main/docs/KNOWN_ISSUES.md).
 
 ---
 
