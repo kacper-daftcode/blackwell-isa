@@ -15,8 +15,8 @@ There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa
 | **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,017 | **38,967** | **38,967 / 38,967 (100.00%)** |
 | **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,034 | **38,680** | **38,401 / 38,680 (99.28%)** |
 | **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,033 | **38,532** | **38,215 / 38,532 (99.18%)** |
-| **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,655 | **49,926** | **49,119 / 49,926 (98.38%)** |
-| **Total** | **4 Blackwell targets** | — | — | **4,739** | **166,105** | **164,702 / 166,105 (99.16%)** |
+| **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,655 | **49,926** | **49,171 / 49,926 (98.49%)** |
+| **Total** | **4 Blackwell targets** | — | — | **4,739** | **166,105** | **164,754 / 166,105 (99.19%)** |
 
 > *Granularity note:* `sm121a.json` retains finer per-row key granularity for several families, so raw form counts are not directly comparable to `sm120.json` / `sm103a.json`.
 
