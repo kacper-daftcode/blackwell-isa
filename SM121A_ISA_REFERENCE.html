@@ -52,7 +52,7 @@ details[open].partials>summary::before{content:"▼"}
 details.partials>summary:hover{color:#555}
 </style></head><body>
 <h1>SM121A Instruction Set Architecture</h1>
-<p class="sub">NVIDIA GB10 &mdash; Grace-Blackwell superchip (DGX Spark, unified memory) &mdash; Unofficial Reference<br>156 opcodes &middot; 1655 encoding keys &middot; 49926 encoding variants &middot; 1579 with scheduling data &middot; 49119 variants with a measurement tag<br><span style="font-size:0.88em">Sources: 1.3M-instruction synthetic/produced corpus (nvcc 13.0.88, -arch=sm_121a), paired differential decoding vs SM120 (648,992 raw instructions, 0 differences), hardware validation on DGX Spark (GB10, driver 580.142)</span><br><span style="font-size:0.88em">Generated 2026-12-13 from <code>sm121a.json</code> (8b2e3d7 2026-12-13), SHA-256 434a2141cc7792fd&hellip; &mdash; see the <a href="https://github.com/kacper-daftcode/blackwell-isa/blob/main/CHANGELOG.md">CHANGELOG</a> and <code>_meta.provenance</code> in the JSON for what was measured and how.</span></p>
+<p class="sub">NVIDIA GB10 &mdash; Grace-Blackwell superchip (DGX Spark, unified memory) &mdash; Unofficial Reference<br>156 opcodes &middot; 1655 encoding keys &middot; 49926 encoding variants &middot; 1579 with scheduling data &middot; 49171 variants with a measurement tag<br><span style="font-size:0.88em">Sources: 1.3M-instruction synthetic/produced corpus (nvcc 13.0.88, -arch=sm_121a), paired differential decoding vs SM120 (648,992 raw instructions, 0 differences), hardware validation on DGX Spark (GB10, driver 580.142)</span><br><span style="font-size:0.88em">Generated 2026-12-14 from <code>sm121a.json</code> (f3fc886 2026-12-14), SHA-256 beba5e5b6a3ea39c&hellip; &mdash; see the <a href="https://github.com/kacper-daftcode/blackwell-isa/blob/main/CHANGELOG.md">CHANGELOG</a> and <code>_meta.provenance</code> in the JSON for what was measured and how.</span></p>
 <h2 id="contents">Contents</h2>
 <ol style="font-size:0.9em;margin:4px 0 16px 20px">
 <li><a href="#architecture-overview">Architecture Overview</a></li>
@@ -461267,26 +461267,38 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>OMMA.SF.16864.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of OMMA.SF.16864.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>OMMA.SF.16864.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x0000000000080000000000000000047f</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x0000000000040000000000000000047f</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -462734,39 +462746,57 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000028c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000028c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M1.E2M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000288000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M1.E2M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M1.E2M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000284000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M1.E3M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000024c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M1.E3M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M1.E3M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000018c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -462792,65 +462822,95 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M1.E4M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000208000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M1.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M1.E4M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000084000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M1.E5M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000020c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M1.E5M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M1.E5M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000008c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M3.E2M1.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000284000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M3.E2M1.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M3.E2M1.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000288000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M3.E2M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000280000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M3.E2M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M3.E2M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000280000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M3.E3M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000244000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M3.E3M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M3.E3M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000188000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -462876,65 +462936,95 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M3.E4M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000200000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M3.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M3.E4M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000080000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E2M3.E5M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000204000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E2M3.E5M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E2M3.E5M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000088000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E3M2.E2M1.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000018c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E3M2.E2M1.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E3M2.E2M1.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000024c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E3M2.E2M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000188000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E3M2.E2M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E3M2.E2M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000244000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E3M2.E3M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000014c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E3M2.E3M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E3M2.E3M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000014c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -462960,26 +463050,38 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E3M2.E4M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000108000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E3M2.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E3M2.E4M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000044000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E3M2.E5M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000010c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E3M2.E5M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E3M2.E5M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000004c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463100,39 +463202,57 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E4M3.E2M1.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000084000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E4M3.E2M1.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E4M3.E2M1.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000208000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E4M3.E2M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000080000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E4M3.E2M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E4M3.E2M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000200000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E4M3.E3M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000044000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E4M3.E3M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E4M3.E3M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000108000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463158,65 +463278,95 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000000000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000000000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E4M3.E5M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000004000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E4M3.E5M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E4M3.E5M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000008000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E5M2.E2M1.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000008c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E5M2.E2M1.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E5M2.E2M1.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000020c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E5M2.E2M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000088000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E5M2.E2M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E5M2.E2M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000204000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E5M2.E3M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000004c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E5M2.E3M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E5M2.E3M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000010c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463242,26 +463392,38 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E5M2.E4M3.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x0000000000008000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E5M2.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E5M2.E4M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000004000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.16832.F32.E5M2.E5M2.E8_R_R_R_R_R_R_UR &mdash; 8 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x000000000000c000000000000000747a</code></div>
-<div class="ab">var_mask: <code>0x3fff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.16832.F32.E5M2.E5M2.E8_R_R_R_R_R_R_UR) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.16832.F32.E5M2.E5M2.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000000c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[63:60]</td><td>4</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
 <tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463287,36 +463449,60 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x29c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M1.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000029c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M1.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x298000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M1.E2M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M1.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000294000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M1.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x25c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M1.E3M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M1.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000019c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463343,60 +463529,100 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M1.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x218000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M1.E4M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M1.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000094000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M1.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x21c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M1.E5M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M1.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000009c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M3.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x294000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M3.E2M1.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M3.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000298000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M3.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x290000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M3.E2M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M3.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000290000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M3.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x254000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M3.E3M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M3.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000198000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463423,60 +463649,100 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M3.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x210000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M3.E4M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M3.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000090000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E2M3.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x214000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E2M3.E5M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E2M3.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000098000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E3M2.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x19c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E3M2.E2M1.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E3M2.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000025c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E3M2.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x198000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E3M2.E2M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E3M2.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000254000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E3M2.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x15c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E3M2.E3M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E3M2.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000015c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463503,24 +463769,40 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E3M2.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x118000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E3M2.E4M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E3M2.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000054000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E3M2.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x11c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E3M2.E5M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E3M2.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000005c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463647,36 +463929,60 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E4M3.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x94000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E4M3.E2M1.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E4M3.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000218000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E4M3.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x90000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E4M3.E2M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E4M3.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000210000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E4M3.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x54000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E4M3.E3M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E4M3.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000118000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463703,60 +464009,100 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x10000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000010000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E4M3.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x14000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E4M3.E5M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E4M3.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000018000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E5M2.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x9c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E5M2.E2M1.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E5M2.E2M1.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000021c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E5M2.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x98000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E5M2.E2M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E5M2.E2M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000214000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E5M2.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x5c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E5M2.E3M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E5M2.E3M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000011c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -463783,24 +464129,40 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E5M2.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x18000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E5M2.E4M3.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E5M2.E4M3.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x0000000000014000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<details><summary>QMMA.SF.SP.16864.F32.E5M2.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 7 fields &middot; 1 samples</summary><div class="var">
-<div class="ab">and_base: <code>0x1c000600000000000747a</code></div>
-<div class="ab">var_mask: <code>0xff00fffffffffff000</code></div>
+<div class="ab keyprov">measured: <code>qmma-omma-sm121a-fix-2026-12-13</code> (every variant of QMMA.SF.SP.16864.F32.E5M2.E5M2.E8_R_R_R_R_R_R_UR_II) &mdash; Ported canonical and_base, variable_mask, and 13-/14-field layouts from sm120.json for all 50 documented QMMA.SF (0x47a: 25 dense + 25 sparse) and 2 existing OMMA.SF (0x47f: E2M1.E2M1.{E8,UE4M3.4X}) keys on sm121a.json: fixes 40/50 asymmetric A&lt;-&gt;B operand-type swaps, removes baked 0x7000 guard and sparse 0x600000000000747a, replaces broken 4-bit ureg@60:4 (clobbering bit 63) with split ureg@60:3 + ureg_shr3@73:5, and adds canonical neg/reuse/sparse-imm fields.</div>
+<details><summary>QMMA.SF.SP.16864.F32.E5M2.E5M2.E8_R_R_R_R_R_R_UR_II &mdash; 14 fields &middot; 1 samples</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000001c000000000000000047a</code></div>
+<div class="ab">var_mask: <code>0x0800000000003ffffffbfffffffff000</code></div>
 <table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[77:73]</td><td>5</td><td>t7</td><td><code>ureg_shr3</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
 <tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
-<tr><td>[55:48]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62:60]</td><td>3</td><td>t7</td><td><code>ureg</code></td></tr>
+<tr><td>[59:52]</td><td>8</td><td>t6</td><td><code>reg</code></td></tr>
+<tr><td>[51]</td><td>1</td><td>t6</td><td><code>reuse</code></td></tr>
+<tr><td>[49:48]</td><td>2</td><td>t8</td><td><code>imm</code></td></tr>
 <tr><td>[47:40]</td><td>8</td><td>t5</td><td><code>reg</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
 <tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
@@ -594173,8 +594535,8 @@ unknowns are listed in the instruction table as <code>?</code>-marked partial fo
 </ul>
 
 <div class="foot">
-SM121A Instruction Set Architecture Reference &mdash; generated 2026-12-13 from sm121a.json (8b2e3d7 2026-12-13), SHA-256 434a2141cc7792fd1ae7250aaf45087c415cdd84f6223ab2533f651f352a50fc<br>
-1655 encoding keys &middot; 49926 encoding variants &middot; 49119 with a measurement tag &middot; 37 pipeline classes<br>
+SM121A Instruction Set Architecture Reference &mdash; generated 2026-12-14 from sm121a.json (f3fc886 2026-12-14), SHA-256 beba5e5b6a3ea39c681bf4627040d5589e68a428d66832000e2011fd67e91c0b<br>
+1655 encoding keys &middot; 49926 encoding variants &middot; 49171 with a measurement tag &middot; 37 pipeline classes<br>
 Reverse-engineered for interoperability under EU Directive 2009/24/EC Art. 6 and US DMCA &sect;1201(f)<br>
 <a href="https://github.com/kacper-daftcode/blackwell-isa">github.com/kacper-daftcode/blackwell-isa</a>
 </div>
