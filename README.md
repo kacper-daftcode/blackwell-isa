@@ -142,9 +142,7 @@ LICENSE                        MIT License
 `blackwell-isa` is the canonical ISA foundation of our open-source Blackwell bare-metal stack:
 
 - **[cubit](https://github.com/kacper-daftcode/cubit)** — Open-source Rust SASS assembler, disassembler, symbolic register allocator, and silicon-law scheduler built directly on these tables.
-- **[sasskit](https://github.com/kacper-daftcode/sasskit)** — Post-compilation Blackwell SASS auditor, deterministic rewriter (14 passes), consolidated TDP/DVFS physics engine (`sasskit.physics`), 4-gate certified tuner, and `.nvlop` tasklet factory.
-- **[physopt](https://github.com/kacper-daftcode/physopt)** — Blackwell silicon physics research & model-calibration lab (synthetic R0–R5 probe suites and recalibration ledgers built on `sasskit.physics`).
-- **[nvl-os](https://github.com/kacper-daftcode/nvl-os)** — Hybrid GPU OS (`nvl-trayd`, `nvl-verify` V1–V6, software vGPU in SASS, `< 2 ms` Micro-JIT, and `1,008`-GPU fleet control plane).
+- **[sasskit](https://github.com/kacper-daftcode/sasskit)** — Post-compilation Blackwell SASS auditor (38 RD1–RD9 rules), deterministic rewriter (14 passes), pure-stdlib TDP/DVFS physics engine (`sasskit.physics`), 4-gate certified tuner, and `.nvlop` tasklet factory.
 - **[vLLM-Moet](https://github.com/kacper-daftcode/vLLM-Moet)** — Production Blackwell LLM inference stacks combining hand-scheduled `cubit` SASS kernels and `sasskit`-certified binary rewrites on RTX 5090, RTX PRO 6000, and HGX B300.
 - **[blackwellsmatter.com](https://blackwellsmatter.com)** — Deep-dive Blackwell bare-metal engineering field notes (#001–#032) and silicon measurements.
 
