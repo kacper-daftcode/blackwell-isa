@@ -1,0 +1,282 @@
+name: Validate ISA tables and docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON tables, doc counts, HTML exports, and links
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          ROOT = Path(".").resolve()
+          TARGETS = [
+              ("SM120", "sm120.json", "SM120_ISA_REFERENCE.html"),
+              ("SM103a", "sm103a.json", "SM103A_ISA_REFERENCE.html"),
+              ("SM100a", "sm100a.json", "SM100A_ISA_REFERENCE.html"),
+              ("SM121a", "sm121a.json", "SM121A_ISA_REFERENCE.html"),
+          ]
+          FORBIDDEN_PRIVATE = (
+              "physopt",
+              "nvl-os",
+              "cubit-internal",
+              "blackwell-isa-internal",
+              "vLLM-Moet-internal",
+              "barracuda",
+          )
+
+          errors: list[str] = []
+          stats: dict[str, dict[str, object]] = {}
+
+          # (a) Validate all 4 sm*.json tables
+          for label, json_fn, html_fn in TARGETS:
+              p = ROOT / json_fn
+              if not p.is_file():
+                  errors.append(f"Missing JSON table: {json_fn}")
+                  continue
+              try:
+                  data = json.loads(p.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"Invalid JSON in {json_fn}: {exc}")
+                  continue
+              if not isinstance(data, dict):
+                  errors.append(f"{json_fn}: root JSON value must be an object")
+                  continue
+              meta = data.get("_meta")
+              insns = data.get("instructions")
+              if not isinstance(meta, dict):
+                  errors.append(f"{json_fn}: missing or non-object '_meta'")
+              if not isinstance(insns, dict) or not insns:
+                  errors.append(f"{json_fn}: missing or empty 'instructions'")
+                  continue
+
+              forms = len(insns)
+              variants = 0
+              measured = 0
+              for ins_data in insns.values():
+                  if not isinstance(ins_data, dict):
+                      continue
+                  key_src = ins_data.get("_src")
+                  mod_groups = ins_data.get("mod_groups") or {}
+                  for mg in mod_groups.values():
+                      variants += 1
+                      if (isinstance(mg, dict) and mg.get("_src")) or key_src:
+                          measured += 1
+
+              if variants == 0:
+                  errors.append(f"{json_fn}: zero encoding variants")
+                  continue
+
+              pct = f"{100.0 * measured / variants:.2f}%"
+              mib = f"{os.path.getsize(p) / (1024 * 1024):.1f} MiB"
+              stats[label] = {
+                  "json_fn": json_fn,
+                  "html_fn": html_fn,
+                  "forms": forms,
+                  "variants": variants,
+                  "measured": measured,
+                  "unmeasured": variants - measured,
+                  "pct": pct,
+                  "mib": mib,
+              }
+              print(
+                  f"[OK] {json_fn}: {forms:,} forms, {variants:,} variants, "
+                  f"{measured:,}/{variants:,} ({pct}) measured, {mib}"
+              )
+
+          if len(stats) == len(TARGETS):
+              tot_forms = sum(int(s["forms"]) for s in stats.values())
+              tot_variants = sum(int(s["variants"]) for s in stats.values())
+              tot_measured = sum(int(s["measured"]) for s in stats.values())
+              tot_pct = f"{100.0 * tot_measured / tot_variants:.2f}%"
+              print(
+                  f"[OK] TOTAL: {tot_forms:,} forms, {tot_variants:,} variants, "
+                  f"{tot_measured:,}/{tot_variants:,} ({tot_pct}) measured"
+              )
+
+              # (b) Verify exact counts in README.md and index.html
+              readme_path = ROOT / "README.md"
+              index_path = ROOT / "index.html"
+              readme = readme_path.read_text(encoding="utf-8")
+              index_html = index_path.read_text(encoding="utf-8")
+
+              expected_readme_total = f"**{tot_variants:,} encoding variants**"
+              if expected_readme_total not in readme:
+                  errors.append(f"README.md missing lead total: {expected_readme_total}")
+
+              table_rows: dict[str, list[str]] = {}
+              for line in readme.splitlines():
+                  sline = line.strip()
+                  if sline.startswith("|") and sline.endswith("|"):
+                      cells = [c.strip() for c in sline.strip("|").split("|")]
+                      if len(cells) >= 7:
+                          table_rows[cells[0]] = cells
+
+              for label, _, _ in TARGETS:
+                  s = stats[label]
+                  row_key = f"**{label}**"
+                  cells = table_rows.get(row_key)
+                  if not cells:
+                      errors.append(f"README.md missing table row for {row_key}")
+                      continue
+                  exp_forms = f"{s['forms']:,}"
+                  exp_variants = f"**{s['variants']:,}**"
+                  exp_measured = f"**{s['measured']:,} / {s['variants']:,} ({s['pct']})**"
+                  if cells[4] != exp_forms:
+                      errors.append(
+                          f"README.md {label} forms mismatch: got {cells[4]!r}, expected {exp_forms!r}"
+                      )
+                  if cells[5] != exp_variants:
+                      errors.append(
+                          f"README.md {label} variants mismatch: got {cells[5]!r}, expected {exp_variants!r}"
+                      )
+                  if cells[6] != exp_measured:
+                      errors.append(
+                          f"README.md {label} _src count mismatch: got {cells[6]!r}, expected {exp_measured!r}"
+                      )
+                  size_re = rf"^{re.escape(str(s['json_fn']))}\s+.*\({re.escape(str(s['mib']))}\)$"
+                  if not re.search(size_re, readme, flags=re.MULTILINE):
+                      errors.append(
+                          f"README.md Repository Layout size mismatch for {s['json_fn']} (expected {s['mib']})"
+                      )
+
+              total_cells = table_rows.get("**Total**")
+              if not total_cells:
+                  errors.append("README.md missing **Total** table row")
+              else:
+                  exp_tf = f"**{tot_forms:,}**"
+                  exp_tv = f"**{tot_variants:,}**"
+                  exp_tm = f"**{tot_measured:,} / {tot_variants:,} ({tot_pct})**"
+                  if total_cells[4] != exp_tf:
+                      errors.append(
+                          f"README.md Total forms mismatch: got {total_cells[4]!r}, expected {exp_tf!r}"
+                      )
+                  if total_cells[5] != exp_tv:
+                      errors.append(
+                          f"README.md Total variants mismatch: got {total_cells[5]!r}, expected {exp_tv!r}"
+                      )
+                  if total_cells[6] != exp_tm:
+                      errors.append(
+                          f"README.md Total _src mismatch: got {total_cells[6]!r}, expected {exp_tm!r}"
+                      )
+
+              sm120 = stats["SM120"]
+              exp_sm120_unmeasured = (
+                  f"**{sm120['unmeasured']:,} / {sm120['variants']:,}** unmeasured rows remaining"
+              )
+              if exp_sm120_unmeasured not in readme:
+                  errors.append(f"README.md missing exact SM120 unmeasured phrase: {exp_sm120_unmeasured}")
+
+              # index.html checks
+              exp_index_lead = f"<strong>{tot_variants:,} encoding variants</strong>"
+              if exp_index_lead not in index_html:
+                  errors.append(f"index.html missing lead total: {exp_index_lead}")
+
+              exp_index_sm120_lead = f"<strong>{sm120['pct']} measured on SM120</strong>"
+              if exp_index_sm120_lead not in index_html:
+                  errors.append(f"index.html missing SM120 lead percentage: {exp_index_sm120_lead}")
+
+              for label, json_fn, html_fn in TARGETS:
+                  s = stats[label]
+                  card_m = re.search(
+                      rf'<a\s+class="card"\s+href="{re.escape(html_fn)}">(.*?)</a>',
+                      index_html,
+                      flags=re.S,
+                  )
+                  if not card_m:
+                      errors.append(f"index.html missing card for {html_fn}")
+                      continue
+                  card = card_m.group(1)
+                  exp_badge = f'<span class="badge">{s["pct"]} measured</span>'
+                  if exp_badge not in card:
+                      errors.append(f"index.html {label} badge mismatch: expected {exp_badge!r}")
+                  exp_meta = f"<code>{json_fn}</code> · {s['forms']:,} forms · {s['variants']:,} variants"
+                  if exp_meta not in card:
+                      errors.append(f"index.html {label} card counts mismatch: expected {exp_meta!r}")
+                  if label == "SM120":
+                      exp_unm = f"{s['unmeasured']:,} unmeasured"
+                      if exp_unm not in card:
+                          errors.append(f"index.html SM120 card missing {exp_unm!r}")
+
+              print("[OK] README.md and index.html counts match JSON tables")
+
+          # (c) Verify all 4 SM*_ISA_REFERENCE.html files exist and are non-empty
+          for _, _, html_fn in TARGETS:
+              hp = ROOT / html_fn
+              if not hp.is_file():
+                  errors.append(f"Missing HTML reference: {html_fn}")
+                  continue
+              sz = hp.stat().st_size
+              if sz == 0:
+                  errors.append(f"Empty HTML reference: {html_fn}")
+                  continue
+              with hp.open("rb") as fh:
+                  head = fh.read(64)
+                  fh.seek(max(0, sz - 64))
+                  tail = fh.read(64)
+              if b"<!doctype html>" not in head.lower() or b"</html>" not in tail.lower():
+                  errors.append(f"Malformed HTML boundaries in {html_fn}")
+              else:
+                  print(f"[OK] {html_fn}: {sz / (1024 * 1024):.1f} MiB")
+
+          # (d) Local markdown links in README.md + local hrefs in index.html + no private URLs
+          readme = (ROOT / "README.md").read_text(encoding="utf-8")
+          index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+
+          readme_no_fences = re.sub(r"```.*?```", "", readme, flags=re.S)
+          md_links = re.findall(r"\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", readme_no_fences)
+          local_checked = 0
+          for raw_target in md_links:
+              target = raw_target.strip("<>")
+              if target.startswith(("http://", "https://", "mailto:", "#")):
+                  continue
+              rel = target.split("#", 1)[0]
+              if not rel:
+                  continue
+              local_checked += 1
+              if not (ROOT / rel).exists():
+                  errors.append(f"README.md broken local link: {raw_target}")
+
+          for href in re.findall(r'href="([^"]+)"', index_html):
+              if href.startswith(("http://", "https://", "mailto:", "#")):
+                  continue
+              rel = href.split("#", 1)[0]
+              if rel and not (ROOT / rel).exists():
+                  errors.append(f"index.html broken local href: {href}")
+
+          print(f"[OK] Checked {local_checked} local markdown links in README.md")
+
+          for doc_name, text in (("README.md", readme), ("index.html", index_html)):
+              for term in FORBIDDEN_PRIVATE:
+                  if re.search(re.escape(term), text, flags=re.IGNORECASE):
+                      errors.append(f"Forbidden private repo reference {term!r} found in {doc_name}")
+
+          if errors:
+              print("VALIDATION FAILED:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print("ALL VALIDATION CHECKS PASSED.")
+          PY

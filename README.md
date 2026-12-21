@@ -38,7 +38,7 @@ All four tables are consumed directly and gated continuously by [`cubit`](https:
 
 - **SM120 strict bit-exact round-trip (`cubit roundtrip-strict`):** **1,811,600 / 1,811,600 instructions (100.000%)** across 169 production kernels (FlashInfer 0.7.2 sparse-MLA & MXFP8 GEMMs, DeepGEMM FP4/FP8, b12x MoE). Every 128-bit word decodes, prints, re-parses, and re-encodes identically.
 - **SM120 whole-cubin reassembly (`--frozen → asm -T`):** **157 / 157** code-bearing production cubins reproduced byte-for-byte.
-- **SM120 dynamic `nvdisasm` cross-check:** **0 defects** across 88,388 probe words; **0 / 38,901** unmeasured rows remaining.
+- **SM120 dynamic `nvdisasm` cross-check:** **0 defects** across 88,388 probe words; **0 / 38,970** unmeasured rows remaining.
 - **SM103a / SM100a:** **85,721 / 85,792** strict semantic round-trip on the 328-cubin B300/B200 corpus (all 328 cubins byte-identical under `--frozen → asm -T`); **99.924%** exact-minus-schedule replay over a 20,024,512-instruction `sm_100` corpus (1,134 cubins).
 - **SM121a (GB10):** **91,927 / 91,927** unique corpus words decoded (0 failures), **91,926 / 91,927** strict re-encode.
 
@@ -124,10 +124,10 @@ Selected empirically verified findings recorded in these tables:
 ## Repository Layout
 
 ```text
-sm120.json                     Canonical SM120 ISA database (28.0 MiB)
-sm103a.json                    Canonical SM103a (B300) ISA database (26.3 MiB)
-sm100a.json                    Canonical SM100a (B200) ISA database (26.2 MiB)
-sm121a.json                    Canonical SM121a (GB10) ISA database (33.3 MiB)
+sm120.json                     Canonical SM120 ISA database (28.1 MiB)
+sm103a.json                    Canonical SM103a (B300) ISA database (27.1 MiB)
+sm100a.json                    Canonical SM100a (B200) ISA database (26.9 MiB)
+sm121a.json                    Canonical SM121a (GB10) ISA database (33.4 MiB)
 SM*_ISA_REFERENCE.html         Searchable HTML references served via GitHub Pages
 index.html                     GitHub Pages landing page
 docs/                          Supplementary silicon measurement notes

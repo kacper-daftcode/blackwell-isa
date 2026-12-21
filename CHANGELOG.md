@@ -1,3 +1,9 @@
+## December 21, 2026: regenerate all 4 HTML references, refresh `index.html` / `README.md`, and add CI validation
+
+- **HTML references:** Regenerated `SM120_ISA_REFERENCE.html`, `SM103A_ISA_REFERENCE.html`, `SM100A_ISA_REFERENCE.html`, and `SM121A_ISA_REFERENCE.html` via canonical `export_html.py` to incorporate `HMUL2_R_R_FI_FI` (`0x0832`, 12 `mod_groups` on SM103a/SM100a/SM121a) and the `LDG_R_dARI` (`0x0981`) `LDG.E.NA{,.64,.128}` closure (`rows-ldg-e-na-closure-2026-12-21`) across all four targets (`sm*.json` untouched).
+- **Landing page & docs:** Refreshed `index.html` to `166,153` total variants and exact per-target counts (`SM120` `1,017 / 38,970`, `SM103a` `1,035 / 38,695`, `SM100a` `1,034 / 38,547`, `SM121a` `1,656 / 49,941`), added public `sasskit` and `vLLM-Moet` footer links, and updated stale `README.md` unmeasured-row denominator and JSON file sizes.
+- **CI validation:** Added `.github/workflows/validate.yml` (pure Python stdlib) gating JSON structure, `README.md` and `index.html` count parity, non-empty HTML reference exports, local markdown link resolution, and public-only URL hygiene on push and pull requests to `main`.
+
 ## December 21, 2026: all 4 targets — `LDG_R_dARI` (`0x0981`) non-CONSTANT & CONSTANT `LDG.E.NA{,.64,.128}` encoding closure (`+12` variants)
 
 - **All 4 targets (`sm120.json` `+3` → `38,970`, `sm103a.json` `+3` → `38,695`, `sm100a.json` `+3` → `38,547`, `sm121a.json` `+3` → `49,941`; total `4,742` forms / `166,153` variants, `164,802 / 166,153` measured):** Closed the missing `LDG_R_dARI` (`0x0981`) L1-no-allocate (`.NA`, bit86=1, `hi32 = 0x0c5e1{9,b,d}00` / `0x0c5e9{9,b,d}00`) descriptor-load rows verified field-by-field across all four targets with `nvdisasm 13.x` (`_src: "rows-ldg-e-na-closure-2026-12-21"`):
