@@ -8,15 +8,15 @@
 
 ## Overview
 
-There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,153 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
+There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,591 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
 
 | Target | Silicon | Database | HTML Reference | Instruction Forms | Encoding Variants | Measured Provenance (`_src`) |
 |---|---|---|---|---:|---:|---:|
 | **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,017 | **38,970** | **38,970 / 38,970 (100.00%)** |
-| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,035 | **38,695** | **38,416 / 38,695 (99.28%)** |
-| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,034 | **38,547** | **38,230 / 38,547 (99.18%)** |
-| **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,656 | **49,941** | **49,186 / 49,941 (98.49%)** |
-| **Total** | **4 Blackwell targets** | — | — | **4,742** | **166,153** | **164,802 / 166,153 (99.19%)** |
+| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,045 | **38,910** | **38,643 / 38,910 (99.31%)** |
+| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,044 | **38,762** | **38,457 / 38,762 (99.21%)** |
+| **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,657 | **49,949** | **49,199 / 49,949 (98.50%)** |
+| **Total** | **4 Blackwell targets** | — | — | **4,763** | **166,591** | **165,269 / 166,591 (99.21%)** |
 
 > *Granularity note:* `sm121a.json` retains finer per-row key granularity for several families, so raw form counts are not directly comparable to `sm120.json` / `sm103a.json`.
 
@@ -125,8 +125,8 @@ Selected empirically verified findings recorded in these tables:
 
 ```text
 sm120.json                     Canonical SM120 ISA database (28.1 MiB)
-sm103a.json                    Canonical SM103a (B300) ISA database (27.1 MiB)
-sm100a.json                    Canonical SM100a (B200) ISA database (26.9 MiB)
+sm103a.json                    Canonical SM103a (B300) ISA database (27.2 MiB)
+sm100a.json                    Canonical SM100a (B200) ISA database (27.0 MiB)
 sm121a.json                    Canonical SM121a (GB10) ISA database (33.4 MiB)
 SM*_ISA_REFERENCE.html         Searchable HTML references served via GitHub Pages
 index.html                     GitHub Pages landing page
