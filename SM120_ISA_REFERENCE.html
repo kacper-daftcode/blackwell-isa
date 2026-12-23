@@ -52,7 +52,7 @@ details[open].partials>summary::before{content:"▼"}
 details.partials>summary:hover{color:#555}
 </style></head><body>
 <h1>SM120 Instruction Set Architecture</h1>
-<p class="sub">NVIDIA Blackwell (RTX 5090) &mdash; Unofficial Reference<br>528 opcodes &middot; 1017 instruction forms &middot; 38970 encoding variants &middot; 903 with scheduling data &middot; 38970 variants with a measurement tag<br><span style="font-size:0.88em">Sources: empirical bit probing via nvdisasm, reverse engineering of NVIDIA's assembler, hardware validation on RTX 5090</span><br><span style="font-size:0.88em">Generated 2026-12-21 from <code>sm120.json</code> (aae7f15 2026-12-21), SHA-256 5d1919ae7137f695&hellip; &mdash; see the <a href="https://github.com/kacper-daftcode/blackwell-isa/blob/main/CHANGELOG.md">CHANGELOG</a> and <code>_meta.provenance</code> in the JSON for what was measured and how.</span></p>
+<p class="sub">NVIDIA Blackwell (RTX 5090) &mdash; Unofficial Reference<br>529 opcodes &middot; 1018 instruction forms &middot; 38986 encoding variants &middot; 904 with scheduling data &middot; 38986 variants with a measurement tag<br><span style="font-size:0.88em">Sources: empirical bit probing via nvdisasm, reverse engineering of NVIDIA's assembler, hardware validation on RTX 5090</span><br><span style="font-size:0.88em">Generated 2026-12-23 from <code>sm120.json</code> (6a8e026 2026-12-23), SHA-256 4769437349cef421&hellip; &mdash; see the <a href="https://github.com/kacper-daftcode/blackwell-isa/blob/main/CHANGELOG.md">CHANGELOG</a> and <code>_meta.provenance</code> in the JSON for what was measured and how.</span></p>
 <h2 id="contents">Contents</h2>
 <ol style="font-size:0.9em;margin:4px 0 16px 20px">
 <li><a href="#architecture-overview">Architecture Overview</a></li>
@@ -252,7 +252,7 @@ matching and encoders overwrite it with the authored or scheduled control.</p>
 <tr><td>33</td><td class="m"><strong>GMMA</strong></td><td>0</td><td></td></tr>
 <tr><td>34</td><td class="m"><strong>QMMA</strong></td><td>0</td><td></td></tr>
 <tr><td>35</td><td class="m"><strong>OMMA</strong></td><td>1</td><td>UTMACMDFLUSH</td></tr>
-<tr><td>36</td><td class="m"><strong>FP_ARITH</strong></td><td>172</td><td>DADD, DMUL, DSETP, F2F, F2F.BF16.F32, F2F.F16.F32, F2F.F32.F64, F2F.F64.F32</td></tr>
+<tr><td>36</td><td class="m"><strong>FP_ARITH</strong></td><td>173</td><td>DADD, DMUL, DSETP, F2F, F2F.BF16.F32, F2F.F16.F32, F2F.F32.F64, F2F.F64.F32</td></tr>
 <tr><td>37</td><td class="m"><strong>INT_ARITH</strong></td><td>352</td><td>ARRIVES, BMSK, BREV, CCTL, CCTL.IVALL, ENDCOLLECTIVE, FLO, I2I.U8.S32.SAT</td></tr>
 </table>
 <h2 id="barrier-scoreboard-system">7. Barrier and Scoreboard System</h2>
@@ -326,7 +326,7 @@ LDC   Rd, c[bank][Ra + imm]       # Constant: bank select + GPR base + immediate
 <span class="lat-syn">N ~</span> = synthetic estimate (well-sourced but not measured) &nbsp;&middot;&nbsp;
 <span class="lat-ptx">N †</span> = ptxas internal scheduler weight (not a hardware cycle count) &nbsp;&middot;&nbsp;
 &mdash; = unknown<br>
-<strong>Partial forms:</strong> 1 of 1,017 InsKeys have <code>?</code> in their name,
+<strong>Partial forms:</strong> 1 of 1,018 InsKeys have <code>?</code> in their name,
 meaning some operand types were not fully determined during bit-probing.
 They have valid encodings but the SASS operand syntax is not fully known.
 Collapsed by default — click to expand.
@@ -406,6 +406,7 @@ Collapsed by default — click to expand.
 <a href="#FFMA">FFMA</a><br>
 <a href="#FFMA2">FFMA2</a><br>
 <a href="#FHADD">FHADD</a><br>
+<a href="#FHFMA">FHFMA</a><br>
 <a href="#FLO">FLO</a><br>
 <a href="#FMNMX">FMNMX</a><br>
 <a href="#FMUL">FMUL</a><br>
@@ -78905,7 +78906,7 @@ Collapsed by default — click to expand.
 <table><tr><th>InsKey</th><th>Operands</th><th>Modifiers</th><th>Pipeline</th><th>Latency</th></tr>
 <tr><td class="m">DEPBAR_II_II</td><td class="m">II_II</td><td class="m">LE</td><td>BARRIER</td><td><span class="lat-syn" title="Synthetic estimate — well-reasoned, not measured">0 ~</span></td></tr>
 </table>
-<div class="ab keyprov">measured: <code>audit-fix-2026-11-06-t11</code> (every variant of DEPBAR_II_II) &mdash; audit exception closed by measurement (nvdisasm 13.1, -b SM120 = SM103 = SM100 = SM121; T-11, 2026-11-06, T/t11/exc_probe.py): scoreboards SB0..SB5 exist; nvdisasm prints INVALID6 / INVALID7 for the field values 6 / 7</div>
+<div class="ab keyprov">measured: <code>audit-fix-2026-11-06-t11</code> (every variant of DEPBAR_II_II) &mdash; audit exception closed by measurement (nvdisasm 13.1, -b SM120 = SM103 = SM100 = SM121; T-11, 2026-11-06, T/t11/exc_probe.py): scoreboards SB0..SB5 exist; nvdisasm prints INVALID6 / INVALID7 for the field values 6 / 7 RD8 silicon (2026-12-14): DEPBAR.LE SBx, imm requires stall &gt;= 4 UNCONDITIONALLY for BOTH Y=0 and Y=1 on BOTH SM120 and SM103a (S03:Y passes at W=1 only as a mirage and silently corrupts 12.5%-48.8% on SM120 and 38.1%-55.0% on SM103a at W=32). Each hardware scoreboard SB0..SB5 saturates at exact counter depth 54 (0x36) outstanding operations.</div>
 <details><summary>DEPBAR_II_II.LE &mdash; 2 fields &middot; 393 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x0000000000000000000080000000791a</code></div>
 <div class="ab">var_mask: <code>0x14003e000000000000007fc000000000</code></div>
@@ -99536,7 +99537,7 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<div class="ab keyprov">measured: <code>fp32-alu-family-2026-11-07</code> (every variant of FFMA_R_R_R_R) &mdash; RD7 silicon (2026-12-13, Note #024): Scalar RF banking &amp; universal zero-write-snoop RFC (credit Huerta et al., MICRO 2025, arXiv:2503.20481 for 2-bank R%2, 1x1024b port/bank, 6-entry 3x2 RFC, no-OC baseline confirmed on Blackwell, refuting zartbot). Novel Blackwell laws: (1) 1-insn opposite-bank overlap max(1.50, (6k-4)/(2k)) (FFMA EEE/OOO) and (4k-2)/(2k) (FADD EE/OO); (2) P2_C0(S=2) W=1 delta sm_120 (2.495c) vs sm_103a (2.000c), vanishing at W=4 (2.0165==2.0160); (3) universal zero-write-snoop RFC hazard across ALL pipes (MOV/FADD/FFMA/IADD3/IMAD/LDS/SHFL/MUFU + self-overwrite FFMA R16, R16.reuse, R21, R23) returning silent stale data at S&gt;=6 unless read-evicted on exact (p, Rd%2) (commutative FADD(E,O) FRESH vs FADD(O,E) STALE) or unconditionally flushed by hi[45]=0 even at W=1. &mdash; FP32 ALU measured with nvdisasm 13.1 (-b SM120 = SM103 = SM100), tools/probes/re_sm120_fp32_alu.py (session G, 2026-11-07): guard [15:12], Rd [23:16], Ra [31:24] (-Ra 72, |Ra| 73, .reuse 122), the B operand [39:32] (Rb / URb with |B| 62, -B 63) or the f32 immediate [63:32], the C slot [71:64] (FFMA: |Rc| 74, -Rc 75); FADD: FTZ 80, rounding [79:78] (RM / RP / RZ), SAT 77; FMUL: FTZ 80 / FMZ 76 (both = INVALID3), scale [86:84] (D8 D4 D2 - M2 M4 M8; 0 = INVALID0), rounding, SAT; FFMA: FTZ / FMZ, rounding, SAT; FMNMX: FTZ 80, NAN 81, XORSIGN 82, Pc [89:87] + ! 90. The uniform forms = opcode byte 0xe21 / 0xc20 / 0xc23 / 0xe23 / 0xc09 + bit 91. Bit 81 on FADD / FFMA names FHADD / FHFMA, bit 65 on FMNMX names FMNMX.IS_A (not modelled; fail closed). The unused bits fail closed.</div>
+<div class="ab keyprov">measured: <code>fp32-alu-family-2026-11-07</code> (every variant of FFMA_R_R_R_R) &mdash; RD7 silicon (2026-12-13, Note #024): Scalar RF banking &amp; universal zero-write-snoop RFC (credit Huerta et al., MICRO 2025, arXiv:2503.20481 for 2-bank R%2, 1x1024b port/bank, 6-entry 3x2 RFC, no-OC baseline confirmed on Blackwell, refuting zartbot). Novel Blackwell laws: (1) 1-insn opposite-bank overlap max(1.50, (6k-4)/(2k)) (FFMA EEE/OOO) and (4k-2)/(2k) (FADD EE/OO); (2) P2_C0(S=2) W=1 delta sm_120 (2.495c) vs sm_103a (2.000c), vanishing at W=4 (2.0165==2.0160); (3) universal zero-write-snoop RFC hazard across ALL pipes (MOV/FADD/FFMA/IADD3/IMAD/LDS/SHFL/MUFU + self-overwrite FFMA R16, R16.reuse, R21, R23) returning silent stale data at S&gt;=6 unless read-evicted on exact (p, Rd%2) (commutative FADD(E,O) FRESH vs FADD(O,E) STALE) or unconditionally flushed by hi[45]=0 even at W=1. RD8 silicon (2026-12-14): (1) [Y=0, S01] enforces a universal 2.000c per-warp re-issue floor across ALL pipes on both SM120 and SM103a (-50.0% throughput on solo FFMA/FADD, -15%..-35% on interleaved FFMA||UDP even at W=8,16). (2) Predicated RFC semantics (SM120 == SM103a): RFC is shared per SMSP and hardware-flushed on every warp switch (BAR/WARPSYNC/Y=0); @!PT never executes its body yet hi[45]=0 still flushes all 6 entries; 0/32 (@!P) clears its own (port, bank) even when carrying .reuse (d8 clear); &gt;= 1/32 allocates all 32 lanes and poisons 32/32 warps even at W=32 via GTO :Y:S01 stickiness. &mdash; FP32 ALU measured with nvdisasm 13.1 (-b SM120 = SM103 = SM100), tools/probes/re_sm120_fp32_alu.py (session G, 2026-11-07): guard [15:12], Rd [23:16], Ra [31:24] (-Ra 72, |Ra| 73, .reuse 122), the B operand [39:32] (Rb / URb with |B| 62, -B 63) or the f32 immediate [63:32], the C slot [71:64] (FFMA: |Rc| 74, -Rc 75); FADD: FTZ 80, rounding [79:78] (RM / RP / RZ), SAT 77; FMUL: FTZ 80 / FMZ 76 (both = INVALID3), scale [86:84] (D8 D4 D2 - M2 M4 M8; 0 = INVALID0), rounding, SAT; FFMA: FTZ / FMZ, rounding, SAT; FMNMX: FTZ 80, NAN 81, XORSIGN 82, Pc [89:87] + ! 90. The uniform forms = opcode byte 0xe21 / 0xc20 / 0xc23 / 0xe23 / 0xc09 + bit 91. Bit 81 on FADD / FFMA names FHADD / FHFMA, bit 65 on FMNMX names FMNMX.IS_A (not modelled; fail closed). The unused bits fail closed.</div>
 <details><summary>FFMA_R_R_R_R &mdash; 14 fields</summary><div class="var">
 <div class="ab">and_base: <code>0x00000000000000000000000000000223</code></div>
 <div class="ab">var_mask: <code>0x1c00000000000fffc00000fffffff000</code></div>
@@ -101158,6 +101159,349 @@ Collapsed by default — click to expand.
 <tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
 <tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
 <tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+</div>
+<div class="ib" data-op="FHFMA" id="FHFMA">
+<h3>FHFMA</h3>
+<table><tr><th>InsKey</th><th>Operands</th><th>Modifiers</th><th>Pipeline</th><th>Latency</th></tr>
+<tr><td class="m">FHFMA_R_R_R_R</td><td class="m">R_R_R_R</td><td class="m">SAT, RM, RM,SAT, RP, RP,SAT, RZ, RZ,SAT, BF16, BF16,SAT, BF16,RM, BF16,RM,SAT, BF16,RP, BF16,RP,SAT, BF16,RZ, BF16,RZ,SAT</td><td>FP_ARITH</td><td><span class="lat-ptx" title="ptxas internal scheduler weight — NOT a hardware cycle count">4 &dagger;</span></td></tr>
+</table>
+<div class="ab keyprov">measured: <code>rd8-fhfma-fp16-bf16-2026-12-14</code> (every variant of FHFMA_R_R_R_R) &mdash; FHFMA_R_R_R_R (opcode 0x223, hi[19:16]=0x2 FP16 / 0x6 BF16, rounding RN/RM/RP/RZ x SAT, independent Ra.H1@83 and Rb.H1@84, reuse@122/123/124) certified bit-exact on both SM120 and SM103a silicon: 0 / 108,512 IEEE-754 .RN bit diffs across all 2,046 FP16 and 254 BF16 subnormals, signed zeros, infinities, NaNs, ties, and FP32 subnormal outputs; exact 4-cycle fixed RAW latency (S01..S03 stale, S04 fresh at W=1 and W=32).</div>
+<details><summary>FHFMA_R_R_R_R &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000200000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000220000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.RM &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000240000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.RM,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000260000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.RP &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000280000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.RP,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000002a0000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.RZ &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000002c0000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.RZ,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000002e0000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16 &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000600000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000620000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,RM &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000640000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,RM,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000660000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,RP &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x00000000000680000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,RP,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000006a0000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,RZ &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000006c0000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
+<tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
+<tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
+<tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
+<tr><td>[31:24]</td><td>8</td><td>t2</td><td><code>reg</code></td></tr>
+<tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
+<tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
+</table></div></details>
+<details><summary>FHFMA_R_R_R_R.BF16,RZ,SAT &mdash; 16 fields</summary><div class="var">
+<div class="ab">and_base: <code>0x000000000006e0000000000000000223</code></div>
+<div class="ab">var_mask: <code>0x1c00000000180fffc00000fffffff000</code></div>
+<table class="ft"><tr><th>Bits</th><th>W</th><th>Tok</th><th>Extraction</th></tr>
+<tr><td>[124]</td><td>1</td><td>t4</td><td><code>reuse</code></td></tr>
+<tr><td>[123]</td><td>1</td><td>t3</td><td><code>reuse</code></td></tr>
+<tr><td>[122]</td><td>1</td><td>t2</td><td><code>reuse</code></td></tr>
+<tr><td>[84]</td><td>1</td><td>t3</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[83]</td><td>1</td><td>t2</td><td><code>opmod:H1</code></td></tr>
+<tr><td>[75]</td><td>1</td><td>t4</td><td><code>neg</code></td></tr>
+<tr><td>[74]</td><td>1</td><td>t4</td><td><code>abs</code></td></tr>
+<tr><td>[73]</td><td>1</td><td>t2</td><td><code>abs</code></td></tr>
+<tr><td>[72]</td><td>1</td><td>t2</td><td><code>neg</code></td></tr>
+<tr><td>[71:64]</td><td>8</td><td>t4</td><td><code>reg</code></td></tr>
 <tr><td>[63]</td><td>1</td><td>t3</td><td><code>neg</code></td></tr>
 <tr><td>[62]</td><td>1</td><td>t3</td><td><code>abs</code></td></tr>
 <tr><td>[39:32]</td><td>8</td><td>t3</td><td><code>reg</code></td></tr>
@@ -332461,7 +332805,7 @@ Collapsed by default — click to expand.
 <table><tr><th>InsKey</th><th>Operands</th><th>Pipeline</th><th>Latency</th></tr>
 <tr><td class="m">LDGDEPBAR</td><td class="m"></td><td>BARRIER</td><td><span class="lat-syn" title="Synthetic estimate — well-reasoned, not measured">0 ~</span></td></tr>
 </table>
-<div class="ab keyprov">measured: <code>rows-memory-2026-11-07</code> (every variant of LDGDEPBAR) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family memory): canonical word 000000000000000000000000000079af = `LDGDEPBAR`; every field bit moves its own operand token; bits outside the fields: modifier bits [2] (other groups&#x27; words), neighbouring-form bits [], vendor-invalid glyph planes [], illegal [0, 1, 3, 4, 6, 7, 8, 9, 10, 11, 91], text-inert [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 122, 123, 124, 125] (fail closed: the mask is the fields). Fields the harvest never declared, added from the sweep: guard 12 tok 0.</div>
+<div class="ab keyprov">measured: <code>rows-memory-2026-11-07</code> (every variant of LDGDEPBAR) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family memory): canonical word 000000000000000000000000000079af = `LDGDEPBAR`; every field bit moves its own operand token; bits outside the fields: modifier bits [2] (other groups&#x27; words), neighbouring-form bits [], vendor-invalid glyph planes [], illegal [0, 1, 3, 4, 6, 7, 8, 9, 10, 11, 91], text-inert [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 122, 123, 124, 125] (fail closed: the mask is the fields). Fields the harvest never declared, added from the sweep: guard 12 tok 0. RD8 silicon (2026-12-14; supersedes Aug-2026 bare-cubin DEPBAR.LE note): Certified at W=32 (block=1024) on BOTH SM120 and SM103a: LDGDEPBAR binds dynamically to its own Wx field (W0..W5: W1 -&gt; DEPBAR.LE SB1 passes 5,120/5,120; W1 -&gt; SB0 or W- corrupts 5,120/5,120). Each of the 6 hardware scoreboards (SB0..SB5) has exact counter depth 54 (0x36). Single-buffered LDGSTS.E.BYPASS with DEPBAR.LE wait_group &gt;= 1 silently corrupts 100% (4,096/4,096) of overlapping SMEM words on both SM120 and SM103a; double-buffer with &gt;= imm+1 disjoint SMEM slots or drain with DEPBAR.LE SBx, 0.</div>
 <details><summary>LDGDEPBAR &mdash; 1 fields &middot; 154 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x000000000000000000000000000009af</code></div>
 <div class="ab">var_mask: <code>0x0000000000000000000000000000f000</code></div>
@@ -332958,6 +333302,7 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>sub_r0</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
+<div class="ab keyprov">RD8 silicon (2026-12-14; supersedes Aug-2026 bare-cubin DEPBAR.LE note): Certified at W=32 (block=1024) on BOTH SM120 and SM103a: LDGDEPBAR binds dynamically to its own Wx field (W0..W5: W1 -&gt; DEPBAR.LE SB1 passes 5,120/5,120; W1 -&gt; SB0 or W- corrupts 5,120/5,120). Each of the 6 hardware scoreboards (SB0..SB5) has exact counter depth 54 (0x36). Single-buffered LDGSTS.E.BYPASS with DEPBAR.LE wait_group &gt;= 1 silently corrupts 100% (4,096/4,096) of overlapping SMEM words on both SM120 and SM103a; double-buffer with &gt;= imm+1 disjoint SMEM slots or drain with DEPBAR.LE SBx, 0.</div>
 <details><summary>LDGSTS_ARI_dARI.128,BYPASS,E &mdash; 6 fields &middot; 714 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x000000000b9818000000000000000fae</code></div>
 <div class="ab">var_mask: <code>0x00000000000000fffffffffffffff000</code></div>
@@ -334170,6 +334515,7 @@ Collapsed by default — click to expand.
 <tr><td class="m">LDS_R_ARURI</td><td class="m">R_ARURI</td><td class="m">128, 64, S8, U16, U8, S16</td><td>MEMORY_SHARED</td><td><span class="lat-syn" title="Synthetic estimate — well-reasoned, not measured">30 ~</span></td></tr>
 <tr><td class="m">LDS_R_AURI</td><td class="m">R_AURI</td><td class="m">128, 64, S8, S16, U16, U8</td><td>MEMORY_SHARED</td><td><span class="lat-syn" title="Synthetic estimate — well-reasoned, not measured">30 ~</span></td></tr>
 </table>
+<div class="ab keyprov">RD8 silicon (2026-12-14): Universal post-FIFO LDS_ADDR WAR hazard on BOTH SM120 and SM103a: LDS reads its address GPR strictly after draining the MIO FIFO (320/320 corruptions through S12 behind q=3 STG.128 on both SKUs, cured 0/320 by attaching a read barrier Rx and waiting Bx before overwriting the address register).</div>
 <details><summary>LDS_R_ARI &mdash; 5 fields &middot; 19,273 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x00000000000008000000000000000984</code></div>
 <div class="ab">var_mask: <code>0x000000000000c000ffffff00fffff000</code></div>
@@ -336708,7 +337054,7 @@ Collapsed by default — click to expand.
 <tr><td>[23:16]</td><td>8</td><td>t1</td><td><code>reg</code></td></tr>
 <tr><td>[15:12]</td><td>4</td><td>t0</td><td><code>guard</code></td></tr>
 </table></div></details>
-<div class="ab keyprov">measured: <code>conv-family-2026-11-07</code> (every variant of MUFU_R_R) &mdash; Float conversions / MUFU measured with nvdisasm 13.1 (-b SM120 = SM103 = SM100), tools/probes/re_sm120_conv.py (session G, 2026-11-07): guard [15:12], Rd [23:16], the source at [39:32] (Ra / URa; |Ra| 62, -Ra 63 except on I2F) or the immediate at [63:32] (f32 / the f16 / bf16 half / the f64 high dword / the integer, by the group&#x27;s type); F2I: destination width [76:75] + signed 72, source type [86:84], NTZ 77, rounding [79:78], FTZ 80 (0x311 = the 64-bit destinations and the F64 source); I2F: destination type [77:75], source width [85:84] + signed 74, rounding [79:78], the 8-bit byte selector [61:60] / the 16-bit H1 at 60 (0x312 = the F64 destination and the 64-bit sources); FRND: type [77:75] = [86:84], FTZ 80, rounding [79:78] (0x313 = F64); MUFU: function [77:74], half type [73:72]. The uniform forms = opcode + 0xc00 + bit 91, the immediate forms = + 0x800. No .reuse (text-inert). The unused bits, the vendor-invalid glyph states and the illegal combinations fail closed.</div>
+<div class="ab keyprov">measured: <code>conv-family-2026-11-07</code> (every variant of MUFU_R_R) &mdash; RD9 silicon (2026-12-15): Raw hardware MUFU.EX2 LUT early-out comparator triggers strictly at biased_exp &gt;= 0x86 (|x| &gt;= 128.0f) on BOTH SM120 (-24.0 W) and SM103a (-27.5 W neg / -40.7 W pos), saving ~225-252 pJ/warp-op (-70%..-82%) -- NOT -126.0f (inputs in (-128, -126] flush to 0 via FTZ yet run the full LUT). Non-FTZ ex2.approx.f32/exp2f lowers to a 4-insn wrapper (__expf lowers to 5), opening the (-256.0, -126.0) trap interval and costing -4.72%..-5.33% TFLOPS / +4.96%..+5.80% J on SM103a (-1.38% / +1.7-2.1% J on SM120) on causal seq=1024/2048 FlashAttention; 0.00-cycle special-value latency penalty across all inputs. &mdash; Float conversions / MUFU measured with nvdisasm 13.1 (-b SM120 = SM103 = SM100), tools/probes/re_sm120_conv.py (session G, 2026-11-07): guard [15:12], Rd [23:16], the source at [39:32] (Ra / URa; |Ra| 62, -Ra 63 except on I2F) or the immediate at [63:32] (f32 / the f16 / bf16 half / the f64 high dword / the integer, by the group&#x27;s type); F2I: destination width [76:75] + signed 72, source type [86:84], NTZ 77, rounding [79:78], FTZ 80 (0x311 = the 64-bit destinations and the F64 source); I2F: destination type [77:75], source width [85:84] + signed 74, rounding [79:78], the 8-bit byte selector [61:60] / the 16-bit H1 at 60 (0x312 = the F64 destination and the 64-bit sources); FRND: type [77:75] = [86:84], FTZ 80, rounding [79:78] (0x313 = F64); MUFU: function [77:74], half type [73:72]. The uniform forms = opcode + 0xc00 + bit 91, the immediate forms = + 0x800. No .reuse (text-inert). The unused bits, the vendor-invalid glyph states and the illegal combinations fail closed.</div>
 <details><summary>MUFU_R_R.COS &mdash; 5 fields</summary><div class="var">
 <div class="ab">and_base: <code>0x00000000000000000000000000000308</code></div>
 <div class="ab">var_mask: <code>0x0000000000000000c00000ff00fff000</code></div>
@@ -337426,7 +337772,7 @@ Collapsed by default — click to expand.
 <tr><td class="m">OMMA.SF.16864.F32.E0M3.E0M3.UE4M3.4X_R_R_R_R_R_R_UR</td><td class="m">R_R_R_R_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 <tr><td class="m">OMMA.SF.16864.F32.E0M3.E0M3.UE4M3.4X_R_R_R_R_UP_R_R_UR</td><td class="m">R_R_R_R_UP_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 </table>
-<div class="ab keyprov">measured: <code>e0m3-silicon-sm120-2026-12-07</code> (every variant of OMMA.SF.16864.F32.E0M3.E0M3.UE4M3.4X_R_R_R_R_R_R_UR) &mdash; Undocumented E0M3 (NVINT4 sign-magnitude [-7..+7]) block-16 4X OMMA.SF (0x47f): hi[14]=1 selects A=E0M3, hi[15]=1 selects B=E0M3, hi[16]=1 selects 2:4 pair-sparse SP.168128, hi[19:18] selects 00=E8.4X / 01=UE4M3.4X. Hardware legality law: 2X (.E8 / .UE4M3 block=32) with E0M3 traps CUDA_ERROR_ILLEGAL_INSTRUCTION (715) on SM120 silicon despite nvdisasm 13.1 decoding .E8 2X and is intentionally excluded. Verified live on RTX PRO 6000 Blackwell GPU 4 (2.19 PFLOPS dense, 4.34 PFLOPS 2:4 sparse, 48/48 sparse metadata exact) and nvdisasm 13.1.80 (-b SM120a). &mdash; Complete SM120 E0M3 (NVINT4 sign-magnitude [-7..+7]) suite: 24 OMMA.SF 4X InsKeys (12 dense + 12 sparse) and 12 F2FP mod_groups (4 scaled 0x63e BF16 unpack, 2 unscaled 0x23e F16 unpack, 2 F32-&gt;E0M3 pack, 4 BF16/F16-&gt;E0M3 pack). Excludes SM120-illegal 2X .E8 OMMA.SF and .RS stochastic rounding.</div>
+<div class="ab keyprov">measured: <code>e0m3-silicon-sm120-2026-12-07</code> (every variant of OMMA.SF.16864.F32.E0M3.E0M3.UE4M3.4X_R_R_R_R_R_R_UR) &mdash; Undocumented E0M3 (NVINT4 sign-magnitude [-7..+7]) block-16 4X OMMA.SF (0x47f): hi[14]=1 selects A=E0M3, hi[15]=1 selects B=E0M3, hi[16]=1 selects 2:4 pair-sparse SP.168128, hi[19:18] selects 00=E8.4X / 01=UE4M3.4X. Hardware legality law: 2X (.E8 / .UE4M3 block=32) with E0M3 traps CUDA_ERROR_ILLEGAL_INSTRUCTION (715) on SM120 silicon despite nvdisasm 13.1 decoding .E8 2X and is intentionally excluded. Verified live on RTX PRO 6000 Blackwell GPU 4 (2.19 PFLOPS dense, 4.34 PFLOPS 2:4 sparse, 48/48 sparse metadata exact) and nvdisasm 13.1.80 (-b SM120a). RD9 silicon (2026-12-15; credit sf-tensor/MODEL.md for B200 NVFP4 baseline): (1) E0M3 uses an exact 34-bit RTZ window (max_d=33, floor 2^-33) vs E2M1&#x27;s 36-bit window (max_d=35, floor 2^-35) across both UE4M3.4X and E8(.4X) on SM120 and SM103a. (2) UE4M3 scale bit 7 is silently masked (0x80..0xFF == 0x00..0x7F bit-exact: 0xB8=+1.0, 0xFE=+448.0, 0xFF=0x7fffffff NaN); subnormal UE4M3 scales 0x01..0x08 (0x81..0x88) clamp exponent anchor at raw_exp=-6 (single subnormal -&gt; 2^-41 NVFP4 / 2^-39 E0M3; dual subnormal clamps BOTH -&gt; 2^-47 / 2^-45, -6b loss). (3) Zero-data block gating is a pairwise-product zero-detector (forall k: A[k]*B[k]==0 or sf==0) after A*B and before the K=16 adder tree. (4) Universal Blackwell A-stationary/B-streaming B/A spatial ratio = 2.95x on SM120 OMMA.SF. &mdash; Complete SM120 E0M3 (NVINT4 sign-magnitude [-7..+7]) suite: 24 OMMA.SF 4X InsKeys (12 dense + 12 sparse) and 12 F2FP mod_groups (4 scaled 0x63e BF16 unpack, 2 unscaled 0x23e F16 unpack, 2 F32-&gt;E0M3 pack, 4 BF16/F16-&gt;E0M3 pack). Excludes SM120-illegal 2X .E8 OMMA.SF and .RS stochastic rounding.</div>
 <details><summary>OMMA.SF.16864.F32.E0M3.E0M3.UE4M3.4X_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x000000000004c000000000000000047f</code></div>
 <div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
@@ -337802,7 +338148,7 @@ Collapsed by default — click to expand.
 <tr><td class="m">OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR</td><td class="m">R_R_R_R_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 <tr><td class="m">OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_UP_R_R_UR</td><td class="m">R_R_R_R_UP_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 </table>
-<div class="ab keyprov">measured: <code>rows-tensor-2026-11-07</code> (every variant of OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family tensor): canonical word 0000000000040250148038403020747f = `OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R32, R48, R64, R80, R56, R72, UR9`; every field bit moves its own operand token; bits outside the fields: modifier bits [78, 79, 82, 83] (other groups&#x27; words), neighbouring-form bits [87, 88, 89, 90], vendor-invalid glyph planes [], illegal [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 91, 122, 124], text-inert [48, 49, 50, 81, 84, 85, 86, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 125] (fail closed: the mask is the fields).</div>
+<div class="ab keyprov">measured: <code>rows-tensor-2026-11-07</code> (every variant of OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family tensor): canonical word 0000000000040250148038403020747f = `OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R32, R48, R64, R80, R56, R72, UR9`; every field bit moves its own operand token; bits outside the fields: modifier bits [78, 79, 82, 83] (other groups&#x27; words), neighbouring-form bits [87, 88, 89, 90], vendor-invalid glyph planes [], illegal [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 91, 122, 124], text-inert [48, 49, 50, 81, 84, 85, 86, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 125] (fail closed: the mask is the fields). RD9 silicon (2026-12-15; credit sf-tensor/MODEL.md for B200 NVFP4 baseline): (1) E0M3 uses an exact 34-bit RTZ window (max_d=33, floor 2^-33) vs E2M1&#x27;s 36-bit window (max_d=35, floor 2^-35) across both UE4M3.4X and E8(.4X) on SM120 and SM103a. (2) UE4M3 scale bit 7 is silently masked (0x80..0xFF == 0x00..0x7F bit-exact: 0xB8=+1.0, 0xFE=+448.0, 0xFF=0x7fffffff NaN); subnormal UE4M3 scales 0x01..0x08 (0x81..0x88) clamp exponent anchor at raw_exp=-6 (single subnormal -&gt; 2^-41 NVFP4 / 2^-39 E0M3; dual subnormal clamps BOTH -&gt; 2^-47 / 2^-45, -6b loss). (3) Zero-data block gating is a pairwise-product zero-detector (forall k: A[k]*B[k]==0 or sf==0) after A*B and before the K=16 adder tree. (4) Universal Blackwell A-stationary/B-streaming B/A spatial ratio = 2.95x on SM120 OMMA.SF.</div>
 <details><summary>OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x0000000000040000000000000000047f</code></div>
 <div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
@@ -340945,7 +341291,7 @@ Collapsed by default — click to expand.
 <tr><td class="m">QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR</td><td class="m">R_R_R_R_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 <tr><td class="m">QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_UP_R_R_UR</td><td class="m">R_R_R_R_UP_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 </table>
-<div class="ab keyprov">measured: <code>rows-tensor-2026-11-07</code> (every variant of QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family tensor): canonical word 0000000000000250148038403020747a = `QMMA.SF.16832.F32.E4M3.E4M3.E8 R32, R48, R64, R80, R56, R72, UR9`; every field bit moves its own operand token; bits outside the fields: modifier bits [78, 79, 83, 85] (other groups&#x27; words), neighbouring-form bits [87, 88, 89, 90], vendor-invalid glyph planes [], illegal [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 82, 84, 91, 122, 124], text-inert [48, 49, 50, 81, 86, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 125] (fail closed: the mask is the fields).</div>
+<div class="ab keyprov">measured: <code>rows-tensor-2026-11-07</code> (every variant of QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family tensor): canonical word 0000000000000250148038403020747a = `QMMA.SF.16832.F32.E4M3.E4M3.E8 R32, R48, R64, R80, R56, R72, UR9`; every field bit moves its own operand token; bits outside the fields: modifier bits [78, 79, 83, 85] (other groups&#x27; words), neighbouring-form bits [87, 88, 89, 90], vendor-invalid glyph planes [], illegal [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 82, 84, 91, 122, 124], text-inert [48, 49, 50, 81, 86, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 125] (fail closed: the mask is the fields). RD9 silicon (2026-12-15): (1) Universal Blackwell A-stationary/B-streaming B/A spatial energy ratio on SM120 QMMA.SF.E4M3 = 4.43x (11.2x spatial/temporal; +295..+391 MHz TDP). (2) Cross-SKU qNaN RTL divergence: SM120 QMMA.SF.E4M3 genuinely clock-gates qNaN -365.8 pJ (-33.0 W @ 188 SMs) below zero_sf7f (true delta_XOR=0.50 norm50 = 3,884 pJ_dyn), whereas SM103a UTCQMMA has zero NaN gating (+22.7 W from 0x7fffffff TMEM writes); 0.00c special-value latency penalty. (3) MX-E3M4 (af=2): 26-bit normal window (max_d=25), subnormal +4b shift (max_d=21).</div>
 <details><summary>QMMA.SF.16832.F32.E4M3.E4M3.E8_R_R_R_R_R_R_UR &mdash; 13 fields &middot; 1 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x0000000000000000000000000000047a</code></div>
 <div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
@@ -341299,7 +341645,7 @@ Collapsed by default — click to expand.
 <table><tr><th>InsKey</th><th>Operands</th><th>Pipeline</th><th>Latency</th></tr>
 <tr><td class="m">QMMA.SF.16832.F32.MXINT8.MXINT8.E8_R_R_R_R_R_R_UR</td><td class="m">R_R_R_R_R_R_UR</td><td>INT_ARITH</td><td>&mdash;</td></tr>
 </table>
-<div class="ab keyprov">measured: <code>qmma-sf-mxint8-silicon-2026-11-07</code> (every variant of QMMA.SF.16832.F32.MXINT8.MXINT8.E8_R_R_R_R_R_R_UR) &mdash; opcode 0x47e = QMMA.SF (0x47a) with bit 2 set: the block-scaled MMA over MXINT8 x MXINT8 inputs (OCP MX INT8 elements: two&#x27;s-complement int8 with six fractional bits, value = int8 x 2^-6, range [-2, 1.984375]; E8M0 block scales), fp32 output, the m16n8k32 8-bit fragment layout. Measured on sm_120 silicon 2026-11-07 (T-13; test host GPU 0, RTX PRO 6000 Blackwell SE; cubit-assembled kernel with the five documented diagonal type pairs on identical fragments): byte-value sweeps of A and B against three references reproduce 32 x (int8(a)/64) x (int8(b)/64) exactly for all 256 x 6 cases, one-hot bytes light one row / one column as on E4M3.E4M3, a byte is one element, D x 2^(s-127) for every E8M0 scale s with NaN at 0xff. The type field is zero as on the E4M3.E4M3 donor; the type-field lattice under bit 2 is not measured. First measured 2026-11-06 (R): executes, fp32, scales honoured, not E4M3 / E2M1 / integer. nvdisasm 13.1 / 13.3 have no text for the word. Fields = the QMMA.SF family&#x27;s (Rd@16 Ra@24 Rb@32 Rc@64 sfA@40 sfB@52 UR@60+73); the 2026-03 hypothesis row (IMMA.SF.16832.U8.U8) read R6 at [55:48] and had no UR field. &mdash; Side result of the same run: the documented E2M1 type code computes exactly the E2M3 map on bits [5:0] of the 8-bit container for all 256 byte values (PTX places .e2m1 in bits [5:2] with zero padding — the silicon does not mask bits [1:0]); the E2M1 and E2M3 rows are therefore the same arithmetic on well-formed inputs.</div>
+<div class="ab keyprov">measured: <code>qmma-sf-mxint8-silicon-2026-11-07</code> (every variant of QMMA.SF.16832.F32.MXINT8.MXINT8.E8_R_R_R_R_R_R_UR) &mdash; opcode 0x47e = QMMA.SF (0x47a) with bit 2 set: the block-scaled MMA over MXINT8 x MXINT8 inputs (OCP MX INT8 elements: two&#x27;s-complement int8 with six fractional bits, value = int8 x 2^-6, range [-2, 1.984375]; E8M0 block scales), fp32 output, the m16n8k32 8-bit fragment layout. Measured on sm_120 silicon 2026-11-07 (T-13; test host GPU 0, RTX PRO 6000 Blackwell SE; cubit-assembled kernel with the five documented diagonal type pairs on identical fragments): byte-value sweeps of A and B against three references reproduce 32 x (int8(a)/64) x (int8(b)/64) exactly for all 256 x 6 cases, one-hot bytes light one row / one column as on E4M3.E4M3, a byte is one element, D x 2^(s-127) for every E8M0 scale s with NaN at 0xff. The type field is zero as on the E4M3.E4M3 donor; the type-field lattice under bit 2 is not measured. First measured 2026-11-06 (R): executes, fp32, scales honoured, not E4M3 / E2M1 / integer. nvdisasm 13.1 / 13.3 have no text for the word. Fields = the QMMA.SF family&#x27;s (Rd@16 Ra@24 Rb@32 Rc@64 sfA@40 sfB@52 UR@60+73); the 2026-03 hypothesis row (IMMA.SF.16832.U8.U8) read R6 at [55:48] and had no UR field. RD9 silicon (2026-12-15): QMMA.SF.16832.F32.MXINT8.MXINT8.E8 (0x47e) uses signed 8-bit fixed-point s8/64.0 (0x01=2^-6, 0x40=+1.0, 0x7F=127/64, 0x80=-2.0) with an exact 40-bit RTZ fixed-point accumulator window (max_d=39: d=39 live, d=40 zero) and invariant scale-anchored floor 2^(e_sf - 39) across the entire 14-bit product range 2^-12 (0x01*0x01, max_d=27) to 2^+2 (0x80*0x80=+4.0, max_d=41); exact RTZ on both signs (+/-2^24). UE8M0 extremes: 0x00*0xFE*1=1.0, 0xFE*0xFE*0=0, 0xFE*0xFE*1=+Inf, 0xFF*0x7F*0=0x7fffffff. &mdash; Side result of the same run: the documented E2M1 type code computes exactly the E2M3 map on bits [5:0] of the 8-bit container for all 256 byte values (PTX places .e2m1 in bits [5:2] with zero padding — the silicon does not mask bits [1:0]); the E2M1 and E2M3 rows are therefore the same arithmetic on well-formed inputs.</div>
 <details><summary>QMMA.SF.16832.F32.MXINT8.MXINT8.E8_R_R_R_R_R_R_UR &mdash; 13 fields</summary><div class="var">
 <div class="ab">and_base: <code>0x47e</code></div>
 <div class="ab">var_mask: <code>0x0800000000003ffffff8fffffffff000</code></div>
@@ -437613,7 +437959,7 @@ Collapsed by default — click to expand.
 <table><tr><th>InsKey</th><th>Operands</th><th>Pipeline</th><th>Latency</th></tr>
 <tr><td class="m">S2UR_UR_L</td><td class="m">UR_L</td><td>SPECIAL</td><td><span class="lat-syn" title="Synthetic estimate — well-reasoned, not measured">20 ~</span></td></tr>
 </table>
-<div class="ab keyprov">measured: <code>rows-intalu-2026-11-07</code> (every variant of S2UR_UR_L) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family intalu): canonical word 000000000000000000000000001079c3 = `S2UR UR16, SR_LANEID`; every field bit moves its own operand token; bits outside the fields: modifier bits [] (other groups&#x27; words), neighbouring-form bits [], vendor-invalid glyph planes [], illegal [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 91], text-inert [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 122, 123, 124, 125] (fail closed: the mask is the fields). Fields the harvest never declared, added from the sweep: guard 12 tok 0.</div>
+<div class="ab keyprov">measured: <code>rows-intalu-2026-11-07</code> (every variant of S2UR_UR_L) &mdash; Row verified field by field with nvdisasm 13.1 (-b SM120; session G run 5, 2026-11-07, tools/probes/re_sm120_rows.py --family intalu): canonical word 000000000000000000000000001079c3 = `S2UR UR16, SR_LANEID`; every field bit moves its own operand token; bits outside the fields: modifier bits [] (other groups&#x27; words), neighbouring-form bits [], vendor-invalid glyph planes [], illegal [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 91], text-inert [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 122, 123, 124, 125] (fail closed: the mask is the fields). Fields the harvest never declared, added from the sweep: guard 12 tok 0. RD8 silicon (2026-12-14): Non-uniform special registers (SR_TID.X, SR_TID.Y, SR_TID.Z, SR_LANEID, SR_VIRTID) SILENTLY RETURN 0 on BOTH SM120 and SM103a silicon (note: the earlier nvdisasm probe example `S2UR UR16, SR_LANEID` tests encoding grammar only and executes as 0 on hardware). Only CTA-uniform SRs (SR_CTAID.*, SR_CLOCKLO, SR_SMID, SR_WARPID, SR_NTID.*) return valid values. S2UR obeys Wx -&gt; Bx completion (S01:- or &gt;= S02:Y safe; universal Blackwell scoreboard law: [Wx:Y:S01] -&gt; [Bx] fails 0.0% across S2UR, LDCU, S2R, LDS, LDG, MUFU, and SHFL on both SM120 and SM103a).</div>
 <details><summary>S2UR_UR_L &mdash; 4 fields &middot; 19 samples</summary><div class="var">
 <div class="ab">and_base: <code>0x000000000000000000000000000009c3</code></div>
 <div class="ab">var_mask: <code>0x000000000000ff000000000000fff000</code></div>
@@ -480014,8 +480360,8 @@ Collapsed by default — click to expand.
 </table></div></details>
 </div>
 <div class="foot">
-SM120 Instruction Set Architecture Reference &mdash; generated 2026-12-21 from sm120.json (aae7f15 2026-12-21), SHA-256 5d1919ae7137f695cc1b40ad48ee9e404736cca92dc006dd772998595a407c71<br>
-1017 instruction forms &middot; 38970 encoding variants &middot; 38970 with a measurement tag &middot; 37 pipeline classes<br>
+SM120 Instruction Set Architecture Reference &mdash; generated 2026-12-23 from sm120.json (6a8e026 2026-12-23), SHA-256 4769437349cef421a8f0b93c4c1b6489d0b3feb21967a70ca4ebd729ee41dc4f<br>
+1018 instruction forms &middot; 38986 encoding variants &middot; 38986 with a measurement tag &middot; 37 pipeline classes<br>
 Reverse-engineered for interoperability under EU Directive 2009/24/EC Art. 6 and US DMCA &sect;1201(f)<br>
 <a href="https://github.com/kacper-daftcode/blackwell-isa">github.com/kacper-daftcode/blackwell-isa</a>
 </div>
