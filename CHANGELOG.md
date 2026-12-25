@@ -1,3 +1,16 @@
+## December 25, 2026 (`isa13`): Certified RD10–RD13 (`ts-isa13..16`) TMA/UFPU/F2FP.RS/BAR.RED.POPC encodings, SM120 `FFMA2` quarantine, and `sm103a` cost-model closure
+
+- **New silicon-verified encodings across `sm120.json`, `sm103a.json`, and `sm100a.json` (`+26` forms, `+145` variants; total `4,791` forms / `166,784` variants, `165,462 / 166,784` measured; `0` unmeasured on SM120):**
+  - **SM120 (`sm120.json`: `1,018 -> 1,029` forms, `38,986 -> 39,043` variants, `100.00%` measured):**
+    - Live TMA engines behind `ptxas 13.2` block: `UTMASTG_AURI_AURI` `2D,SCATTER4` (`0x3b5, b83=1`) & `3D/4D/5D,IM2COL`; `UTMALDG_AURI_AURI` & `_II` `2D,GATHER4` (`0x5b4, b84=1`); `UTMALDG_AURI_AURI_UR` `3D,W` (`0x3b4, b83=1, b82=1`) & `3D/4D/5D,IM2COL` (`3D,W128` strictly excluded as SM120 Trap `715`); `UTMAPF_AURI_AURI` `2D,GATHER4,L2` RD13 provenance.
+    - Live bit-81 `UFHADD_UR_UR_UR` (`0x254 | b81`, 16 groups) & `UFHFMA_UR_UR_UR_UR` (`0x255 | b81`, 16 groups) with fail-closed exclusion of `.FTZ` (`b80`) and `.FMZ` (`b76`) Trap `715` bits; `UF2FP_UR_UR_UR` (`0x2ba`) + `UF2FP_UR_UR_FI`/`UF2FP_UR_FI_UR` (`0x8ba`) `F16`/`BF16` with baked `URZ = 0xff` unused operand; `BAR.RED.POPC.DEFER_BLOCKING` (`bits[75:74]=00`, all 5 operand forms).
+    - Quarantined `FFMA2_R_R_R_R` (`0x249`) with `"silicon_status": "TRAP_715_ON_SM120"`.
+  - **SM103a (`sm103a.json`: `1,045 -> 1,053` forms, `38,918 -> 38,978` variants) & SM100a (`sm100a.json`: `1,044 -> 1,051` forms, `38,770 -> 38,798` variants):**
+    - Live hardwired FP16-only `UF2FP` (`0x2ba` & `0x8ba`, `PACK_AB`/`MERGE_C[.H1]` × 4 rounding modes `[80:79]`, baked `URZ = 0xff`); `UTMASTG` `2D,SCATTER4` & `3D/4D,IM2COL`; `UTMALDG` `3D,W`, B300/SM100-exclusive `3D,W128` (`b83=1, b82=0`), & `3D/4D,IM2COL`; `BAR.RED.POPC.DEFER_BLOCKING` (`bits[75:74]=00`, all 5 forms); `CREDUX_UR_R` exact `8c UR / 10c R` silicon floor.
+    - `sm103a.json`-only `F2FP.*.RS` (`0x23e` `F2FP_R_R_R_R` + `0x83e` `F2FP_R_R_FI_R`) closure for `F16`/`BF16`/`E2M3`/`E4M3`/`E5M2` (plus exact `rbits` odd-lane bit-reversal & NVFP4 `0x00ff00ff` wire spec).
+    - `sm103a.json["cost_model"]`: removed erroneous `CS2UR` from `pipes.UDP`, added `ATOMS` to `pipes.LSU` & `UF2FP` to `pipes.UDP`, fixed `S2R`/`S2UR`/`MUFU`/`CREDUX`/`DMMA`/`IMMA`/`UTCSHIFT`, and added RD10–RD13 structured blocks (`special_reg_pipes`, `smem_atoms`, `smem_dual_partition`, `smem_broadcast_and_banks`, `tma_engines`, `tma_swizzle_7`, `usetmaxreg`, `barriers`).
+- **Documentation & HTML references:** Authored [`docs/RD10_RD13.md`](docs/RD10_RD13.md), updated `README.md` / `index.html`, and regenerated the updated ISA HTML references.
+
 ## December 23, 2026 (`isa12`): Native FP16 + BF16 `FHFMA_R_R_R_R` (`0x223`) closure across all 4 targets, certified RD8 + RD9 silicon laws, and `sm103a` V3/MIO/scoreboard/RD9 cost-model blocks
 
 - **Native `FHFMA_R_R_R_R` (`0x223`) FP16 + BF16 encoding closure across all 4 targets (`+2` forms, `+48` variants; total `4,765` forms / `166,639` variants, `165,317 / 166,639` measured; `_src: "rd8-fhfma-fp16-bf16-2026-12-14"`):**

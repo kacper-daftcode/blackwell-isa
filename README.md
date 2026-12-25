@@ -8,15 +8,15 @@
 
 ## Overview
 
-There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,639 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
+There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,784 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
 
 | Target | Silicon | Database | HTML Reference | Instruction Forms | Encoding Variants | Measured Provenance (`_src`) |
 |---|---|---|---|---:|---:|---:|
-| **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,018 | **38,986** | **38,986 / 38,986 (100.00%)** |
-| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,045 | **38,918** | **38,651 / 38,918 (99.31%)** |
-| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,044 | **38,770** | **38,465 / 38,770 (99.21%)** |
+| **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,029 | **39,043** | **39,043 / 39,043 (100.00%)** |
+| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,053 | **38,978** | **38,711 / 38,978 (99.31%)** |
+| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,051 | **38,798** | **38,493 / 38,798 (99.21%)** |
 | **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,658 | **49,965** | **49,215 / 49,965 (98.50%)** |
-| **Total** | **4 Blackwell targets** | — | — | **4,765** | **166,639** | **165,317 / 166,639 (99.21%)** |
+| **Total** | **4 Blackwell targets** | — | — | **4,791** | **166,784** | **165,462 / 166,784 (99.21%)** |
 
 > *Granularity note:* `sm121a.json` retains finer per-row key granularity for several families, so raw form counts are not directly comparable to `sm120.json` / `sm103a.json`.
 
@@ -38,11 +38,11 @@ All four tables are consumed directly and gated continuously by [`cubit`](https:
 
 - **SM120 strict bit-exact round-trip (`cubit roundtrip-strict`):** **1,811,600 / 1,811,600 instructions (100.000%)** across 169 production kernels (FlashInfer 0.7.2 sparse-MLA & MXFP8 GEMMs, DeepGEMM FP4/FP8, b12x MoE). Every 128-bit word decodes, prints, re-parses, and re-encodes identically.
 - **SM120 whole-cubin reassembly (`--frozen → asm -T`):** **157 / 157** code-bearing production cubins reproduced byte-for-byte.
-- **SM120 dynamic `nvdisasm` cross-check:** **0 defects** across 88,388 probe words; **0 / 38,986** unmeasured rows remaining.
+- **SM120 dynamic `nvdisasm` cross-check:** **0 defects** across 88,388 probe words; **0 / 39,043** unmeasured rows remaining.
 - **SM103a / SM100a:** **85,721 / 85,792** strict semantic round-trip on the 328-cubin B300/B200 corpus (all 328 cubins byte-identical under `--frozen → asm -T`); **99.924%** exact-minus-schedule replay over a 20,024,512-instruction `sm_100` corpus (1,134 cubins).
 - **SM121a (GB10):** **91,927 / 91,927** unique corpus words decoded (0 failures), **91,926 / 91,927** strict re-encode.
 
-> *Scope of evidence:* Encoding round-trip proves agreement with `nvdisasm`'s disassembly grammar, not full functional execution semantics or cycle timing. Silicon execution measurements are explicitly tagged in `_meta.provenance.sources` and summarized in [`docs/DUAL_FP16_SILICON_2026-11-11.md`](docs/DUAL_FP16_SILICON_2026-11-11.md), [`docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md`](docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md), [`docs/RD5_RD6_SILICON_LAWS_2026-12-13.md`](docs/RD5_RD6_SILICON_LAWS_2026-12-13.md), [`docs/RD7_SILICON_LAWS_2026-12-13.md`](docs/RD7_SILICON_LAWS_2026-12-13.md), [`docs/RD8_SILICON_LAWS_2026-12-14.md`](docs/RD8_SILICON_LAWS_2026-12-14.md), [`docs/RD9_SILICON_LAWS_2026-12-15.md`](docs/RD9_SILICON_LAWS_2026-12-15.md), and [`cubit/docs/KNOWN_ISSUES.md`](https://github.com/kacper-daftcode/cubit/blob/main/docs/KNOWN_ISSUES.md).
+> *Scope of evidence:* Encoding round-trip proves agreement with `nvdisasm`'s disassembly grammar, not full functional execution semantics or cycle timing. Silicon execution measurements are explicitly tagged in `_meta.provenance.sources` and summarized in [`docs/DUAL_FP16_SILICON_2026-11-11.md`](docs/DUAL_FP16_SILICON_2026-11-11.md), [`docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md`](docs/DESC_UR_AND_E0M3_SILICON_2026-12-07.md), [`docs/RD5_RD6_SILICON_LAWS_2026-12-13.md`](docs/RD5_RD6_SILICON_LAWS_2026-12-13.md), [`docs/RD7_SILICON_LAWS_2026-12-13.md`](docs/RD7_SILICON_LAWS_2026-12-13.md), [`docs/RD8_SILICON_LAWS_2026-12-14.md`](docs/RD8_SILICON_LAWS_2026-12-14.md), [`docs/RD9_SILICON_LAWS_2026-12-15.md`](docs/RD9_SILICON_LAWS_2026-12-15.md), [`docs/RD10_RD13.md`](docs/RD10_RD13.md), and [`cubit/docs/KNOWN_ISSUES.md`](https://github.com/kacper-daftcode/cubit/blob/main/docs/KNOWN_ISSUES.md).
 
 ---
 
@@ -125,7 +125,7 @@ Selected empirically verified findings recorded in these tables:
 
 ```text
 sm120.json                     Canonical SM120 ISA database (28.2 MiB)
-sm103a.json                    Canonical SM103a (B300) ISA database (27.2 MiB)
+sm103a.json                    Canonical SM103a (B300) ISA database (27.3 MiB)
 sm100a.json                    Canonical SM100a (B200) ISA database (27.1 MiB)
 sm121a.json                    Canonical SM121a (GB10) ISA database (33.4 MiB)
 SM*_ISA_REFERENCE.html         Searchable HTML references served via GitHub Pages
