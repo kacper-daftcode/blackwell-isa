@@ -1,3 +1,9 @@
+## December 25, 2026 (`isa13` remediation, RT3A-01 & RT3A-14): `LDG_R_dARI` `SM,STRONG` × `LTC{64B,128B,256B}` closure (`+27` variants) and `sm103a` `credux_max_ops_per_cy_sm` fix
+
+- **RT3A-01 (`sm120.json` `+9` → `39,052`, `sm103a.json` `+9` → `38,987`, `sm100a.json` `+9` → `38,807`; total `4,791` forms / `166,811` variants, `165,489 / 166,811` measured; `_src: "rows-ldg-sm-strong-ltc-2026-12-25"`):** Added the 9 symmetric `LDG_R_dARI` (`0x0981`) `{128,64,32},E,LTC{64B,128B,256B},SM,STRONG` descriptor rows (`hi32 = 0x0c1eb{d,b,9}{10,20,30}`, `bits[69:68] = 01/10/11`), closing the 69 production SM120 witness words (`0x000ee2000c1ebd30_00000006100c7981`) in `glm54_loop_boundary_sm120.cubin` (`3,864 / 3,864` strict round-trip, `0 __raw__`).
+- **RT3A-14 (`sm103a.json["cost_model"]`):** Fixed stale `ceilings_smsp_ipc.credux_max_ops_per_cy_sm` (`1.55` → `0.4906`) to match RD10 B300 silicon measurements (`1/2` rate, `credit = 2.0`).
+- **HTML references:** Regenerated `SM120_ISA_REFERENCE.html`, `SM103A_ISA_REFERENCE.html`, and `SM100A_ISA_REFERENCE.html` and refreshed `README.md` / `index.html`.
+
 ## December 25, 2026 (`isa13`): Certified RD10–RD13 (`ts-isa13..16`) TMA/UFPU/F2FP.RS/BAR.RED.POPC encodings, SM120 `FFMA2` quarantine, and `sm103a` cost-model closure
 
 - **New silicon-verified encodings across `sm120.json`, `sm103a.json`, and `sm100a.json` (`+26` forms, `+145` variants; total `4,791` forms / `166,784` variants, `165,462 / 166,784` measured; `0` unmeasured on SM120):**

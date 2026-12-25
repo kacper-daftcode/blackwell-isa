@@ -8,15 +8,15 @@
 
 ## Overview
 
-There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,784 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
+There is no official public ISA manual for NVIDIA Blackwell SASS. `blackwell-isa` publishes clean, structured, empirically measured encoding and scheduling databases covering **166,811 encoding variants** across all four Blackwell compute targets — designed for researchers and engineers building assemblers, disassemblers, compiler backends, binary analyzers, and bare-metal instruction schedulers.
 
 | Target | Silicon | Database | HTML Reference | Instruction Forms | Encoding Variants | Measured Provenance (`_src`) |
 |---|---|---|---|---:|---:|---:|
-| **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,029 | **39,043** | **39,043 / 39,043 (100.00%)** |
-| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,053 | **38,978** | **38,711 / 38,978 (99.31%)** |
-| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,051 | **38,798** | **38,493 / 38,798 (99.21%)** |
+| **SM120** | RTX 5090 / RTX 50-series / RTX PRO 6000 (GB202) | [`sm120.json`](sm120.json) | [Browse SM120 →](https://kacper-daftcode.github.io/blackwell-isa/SM120_ISA_REFERENCE.html) | 1,029 | **39,052** | **39,052 / 39,052 (100.00%)** |
+| **SM103a** | Blackwell Ultra (B300 SXM6) | [`sm103a.json`](sm103a.json) | [Browse SM103a →](https://kacper-daftcode.github.io/blackwell-isa/SM103A_ISA_REFERENCE.html) | 1,053 | **38,987** | **38,720 / 38,987 (99.32%)** |
+| **SM100a** | Blackwell Datacenter (B200 / GB100) | [`sm100a.json`](sm100a.json) | [Browse SM100a →](https://kacper-daftcode.github.io/blackwell-isa/SM100A_ISA_REFERENCE.html) | 1,051 | **38,807** | **38,502 / 38,807 (99.21%)** |
 | **SM121a** | Grace-Blackwell (DGX Spark / GB10) | [`sm121a.json`](sm121a.json) | [Browse SM121a →](https://kacper-daftcode.github.io/blackwell-isa/SM121A_ISA_REFERENCE.html) | 1,658 | **49,965** | **49,215 / 49,965 (98.50%)** |
-| **Total** | **4 Blackwell targets** | — | — | **4,791** | **166,784** | **165,462 / 166,784 (99.21%)** |
+| **Total** | **4 Blackwell targets** | — | — | **4,791** | **166,811** | **165,489 / 166,811 (99.21%)** |
 
 > *Granularity note:* `sm121a.json` retains finer per-row key granularity for several families, so raw form counts are not directly comparable to `sm120.json` / `sm103a.json`.
 
@@ -38,7 +38,7 @@ All four tables are consumed directly and gated continuously by [`cubit`](https:
 
 - **SM120 strict bit-exact round-trip (`cubit roundtrip-strict`):** **1,811,600 / 1,811,600 instructions (100.000%)** across 169 production kernels (FlashInfer 0.7.2 sparse-MLA & MXFP8 GEMMs, DeepGEMM FP4/FP8, b12x MoE). Every 128-bit word decodes, prints, re-parses, and re-encodes identically.
 - **SM120 whole-cubin reassembly (`--frozen → asm -T`):** **157 / 157** code-bearing production cubins reproduced byte-for-byte.
-- **SM120 dynamic `nvdisasm` cross-check:** **0 defects** across 88,388 probe words; **0 / 39,043** unmeasured rows remaining.
+- **SM120 dynamic `nvdisasm` cross-check:** **0 defects** across 88,388 probe words; **0 / 39,052** unmeasured rows remaining.
 - **SM103a / SM100a:** **85,721 / 85,792** strict semantic round-trip on the 328-cubin B300/B200 corpus (all 328 cubins byte-identical under `--frozen → asm -T`); **99.924%** exact-minus-schedule replay over a 20,024,512-instruction `sm_100` corpus (1,134 cubins).
 - **SM121a (GB10):** **91,927 / 91,927** unique corpus words decoded (0 failures), **91,926 / 91,927** strict re-encode.
 
